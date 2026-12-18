@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Enterprise Agentic HR — 6-Pillar Production Topology (EN / DE)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #041124;
+      --bg-dot: #16325C;
+      --bg-header-a: #001538;
+      --bg-header-b: #003E78;
+      --bg-bar: #051630;
+      --bg-panel: #061730;
+      --bg-card: #081B38;
+      --bg-card-alt: #0B2246;
+      --border-subtle: #153159;
+      --border-panel: #193864;
+
+      --text-primary: #F0F6FC;
+      --text-secondary: #A8C3E0;
+      --text-muted: #7F9EC0;
+
+      /* Telefónica O₂ Semantic Colors */
+      --o2-cyan: #019DF4;
+      --o2-cyan-bright: #5CE1FF;
+      --o2-magenta: #E63780;
+      --o2-magenta-bright: #FF85BC;
+      --o2-amber: #F59E0B;
+      --o2-amber-bright: #FCD34D;
+      --o2-emerald: #10B981;
+      --o2-indigo: #818CF8;
+      --o2-sky: #38BDF8;
+      --o2-teal: #14B8A6;
+      --edge-idle: #3D5E8C;
+      --edge-dim: #1C3252;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+        .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* ================================================================
+       STRICT FLEX-COLUMN SHELL — ZERO HEADER OVERLAP
+       ================================================================ */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-canvas);
+    }
+
+    /* HEADER */
+    .app-header {
+      flex: 0 0 auto;
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      min-height: 60px;
+      padding: 8px 16px;
+      background: linear-gradient(108deg, var(--bg-header-a) 0%, #002759 54%, var(--bg-header-b) 100%);
+      border-bottom: 1px solid rgba(1, 157, 244, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .header-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(1, 157, 244, 0.08);
+      pointer-events: none;
+    }
+    .brand-group {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .o2-badge {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #1BB5FF 0%, #0175C2 60%, #003F7D 100%);
+      border: 1.5px solid rgba(92, 225, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      box-shadow: 0 0 14px rgba(1, 157, 244, 0.34);
+    }
+    .o2-badge sub { font-size: 8.5px; font-weight: 700; vertical-align: -2px; margin-left: 0.5px; }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-text p {
+      margin: 1px 0 0;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(4, 17, 36, 0.62);
+      border: 1px solid rgba(92, 225, 255, 0.22);
+      border-radius: 9px;
+      padding: 3px;
+    }
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: rgba(11, 34, 70, 0.82);
+      color: #DCEBFF;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { background: rgba(1, 157, 244, 0.22); border-color: rgba(92, 225, 255, 0.45); color: var(--text-primary); }
+    .ctrl-btn.primary { background: rgba(1, 157, 244, 0.2); border-color: rgba(92, 225, 255, 0.36); color: var(--o2-cyan-bright); }
+    .ctrl-btn.zoom-icon { min-width: 26px; padding: 5px 7px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+    .ctrl-btn.zoom-pct { min-width: 48px; background: transparent; border-color: rgba(92, 225, 255, 0.16); font-family: 'JetBrains Mono', monospace; color: var(--text-secondary); }
+    .ctrl-btn.loop-toggle {
+      background: rgba(4, 17, 36, 0.62);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: var(--o2-amber-bright);
+      padding: 7px 10px;
+      border-radius: 9px;
+    }
+    .ctrl-btn.loop-toggle .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(245, 158, 11, 0.45);
+    }
+    .ctrl-btn.loop-toggle.active {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--o2-amber);
+      color: #FDE68A;
+    }
+    .ctrl-btn.loop-toggle.active .dot { background: var(--o2-amber); box-shadow: 0 0 8px var(--o2-amber); }
+    .ctrl-btn.panel-toggle {
+      background: rgba(4, 17, 36, 0.62);
+      border: 1px solid rgba(92, 225, 255, 0.28);
+      color: var(--text-secondary);
+      padding: 7px 10px;
+      border-radius: 9px;
+    }
+    .ctrl-btn.panel-toggle.active {
+      background: rgba(1, 157, 244, 0.22);
+      border-color: rgba(92, 225, 255, 0.5);
+      color: var(--o2-cyan-bright);
+    }
+    .step-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-width: 50px;
+      text-align: center;
+    }
+
+    /* PILLAR FILTER BAR */
+    .pillar-bar {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 5px 16px;
+      background: var(--bg-bar);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pillar-bar::-webkit-scrollbar { display: none; }
+    .pillar-pills { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .pillar-pill {
+      appearance: none;
+      border: 1px solid #1C3A66;
+      background: #081B38;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .pillar-pill:hover { border-color: var(--o2-cyan); color: var(--text-primary); }
+    .pillar-pill.active {
+      background: rgba(1, 157, 244, 0.2);
+      border-color: var(--o2-cyan-bright);
+      color: var(--o2-cyan-bright);
+      box-shadow: 0 0 10px rgba(1, 157, 244, 0.18);
+    }
+    .legend-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .legend-dash { width: 14px; border-top: 2px dashed var(--o2-amber); }
+
+    /* MAIN WORKSPACE */
+    .workspace {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* FREE-CANVAS STAGE */
+    .canvas-stage {
+      flex: 1 1 auto;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
+      background-size: 26px 26px;
+      background-position: 0px 0px;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .canvas-stage.is-panning { cursor: grabbing !important; }
+    .canvas-stage.is-panning * { cursor: grabbing !important; pointer-events: none !important; }
+
+    .camera-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      transform: translate3d(0px, 0px, 0px) scale(1);
+      will-change: transform;
+    }
+    .camera-layer.is-animating {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #topology-svg {
+      display: block;
+      width: 1540px;
+      height: 1200px;
+      overflow: visible;
+    }
+
+    /* MINIMAP */
+    .minimap-wrap {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 14;
+      width: 180px;
+      height: 128px;
+      border-radius: 10px;
+      background: rgba(4, 17, 36, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid #1E3F6E;
+      padding: 6px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+    }
+    .minimap-label {
+      position: absolute;
+      top: 4px;
+      right: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+    #minimap-svg { display: block; width: 100%; height: 100%; }
+    #minimap-viewport-rect {
+      fill: rgba(1, 157, 244, 0.14);
+      stroke: #019DF4;
+      stroke-width: 16;
+      rx: 22;
+    }
+
+    .nav-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(6, 23, 48, 0.88);
+      border: 1px solid rgba(1, 157, 244, 0.28);
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ================================================================
+       SVG NODES & EDGES — STRICT CONSTANT STROKE WIDTH (1.8px / 1.55px)
+       ================================================================ */
+    .topo-node {
+      cursor: pointer;
+      transition: opacity 0.18s ease, filter 0.18s ease;
+    }
+    .topo-node.dimmed { opacity: 0.24; }
+    .topo-node.is-active { filter: drop-shadow(0 0 11px rgba(92, 225, 255, 0.3)); }
+    .topo-node.is-active .node-rect { stroke: #5CE1FF !important; }
+    .topo-node.is-upstream .node-rect { stroke: #019DF4 !important; }
+    .topo-node.is-downstream .node-rect { stroke: #E63780 !important; }
+    .topo-node.is-pillar-match .node-rect { stroke: #5CE1FF !important; }
+
+    .edge-group { cursor: pointer; transition: opacity 0.18s ease; }
+    .edge-group.dimmed { opacity: 0.28; }
+    .edge-group.dimmed .edge-path { stroke: var(--edge-dim); }
+
+    .edge-path {
+      fill: none;
+      stroke: var(--edge-idle);
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      transition: stroke 0.16s ease;
+    }
+    .edge-group.is-async .edge-path {
+      stroke-width: 1.55;
+      stroke-dasharray: 6 5;
+      stroke: rgba(245, 158, 11, 0.65);
+    }
+    .edge-hit {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 14;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .edge-flow {
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      stroke-dasharray: 6 9;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+    .edge-group.is-async .edge-flow {
+      stroke-width: 1.55;
+      stroke-dasharray: 5 9;
+    }
+    @keyframes dashMarch {
+      from { stroke-dashoffset: 30; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .edge-group.is-incoming .edge-path { stroke: #019DF4; filter: url(#glow-cyan); }
+    .edge-group.is-incoming .edge-flow { opacity: 1; stroke: #5CE1FF; animation: dashMarch 0.9s linear infinite; }
+
+    .edge-group.is-outgoing .edge-path { stroke: #E63780; filter: url(#glow-magenta); }
+    .edge-group.is-outgoing .edge-flow { opacity: 1; stroke: #FF85BC; animation: dashMarch 0.9s linear infinite; }
+
+    .edge-group.is-async-on .edge-path { stroke: #F59E0B; filter: url(#glow-amber); }
+    .edge-group.is-async-on .edge-flow { opacity: 1; stroke: #FCD34D; animation: dashMarch 1.05s linear infinite; }
+
+    .edge-group.is-pillar-edge .edge-path { stroke: #5CE1FF; filter: url(#glow-cyan); }
+    .edge-group.is-pillar-edge .edge-flow { opacity: 0.85; stroke: #5CE1FF; animation: dashMarch 1.15s linear infinite; }
+
+    .edge-group.is-hover .edge-path { stroke: #5CE1FF; filter: url(#glow-cyan); }
+    .edge-group.is-hover .edge-flow { opacity: 1; stroke: #5CE1FF; animation: dashMarch 0.72s linear infinite; }
+
+    .edge-label-bg { transition: fill 0.16s ease, stroke 0.16s ease; }
+    .edge-group.is-incoming .edge-label-bg { fill: #072C52; stroke: #019DF4; }
+    .edge-group.is-outgoing .edge-label-bg { fill: #3D122C; stroke: #E63780; }
+    .edge-group.is-async-on .edge-label-bg { fill: #3A2506; stroke: #F59E0B; }
+
+    /* ================================================================
+       INSPECTOR PANEL (440px Collapsible Right Drawer)
+       ================================================================ */
+    .inspector-panel {
+      flex: 0 0 440px;
+      width: 440px;
+      height: 100%;
+      min-height: 0;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border-panel);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 16;
+      transition: width 0.22s ease, flex-basis 0.22s ease, border-color 0.22s ease;
+    }
+    .inspector-panel.collapsed {
+      flex: 0 0 0px;
+      width: 0px;
+      border-left-color: transparent;
+    }
+    .inspector-top {
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      background: #041329;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .inspector-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--o2-teal);
+      box-shadow: 0 0 8px rgba(20, 184, 166, 0.7);
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg-canvas);
+      border: 1px solid #1C3A66;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: rgba(1, 157, 244, 0.22); color: var(--o2-cyan-bright); }
+
+    .inspector-tabs {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #051630;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 8px;
+      gap: 4px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 9px 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active { color: var(--o2-cyan-bright); border-bottom-color: var(--o2-cyan); }
+
+    .inspector-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 15px 28px;
+      width: 440px;
+    }
+
+    /* CARDS & ACCORDIONS */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid #173660;
+      border-radius: 11px;
+      padding: 12px 13px;
+      margin-bottom: 11px;
+    }
+    .card.dark { background: #041124; border-color: var(--border-subtle); }
+    .card.warn { background: rgba(58, 37, 6, 0.35); border-color: rgba(245, 158, 11, 0.35); }
+    .card.sec { background: rgba(7, 45, 53, 0.38); border-color: rgba(20, 184, 166, 0.32); }
+    .card-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--o2-cyan-bright);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      border: 1px solid #1E3F6E;
+      background: #0B2246;
+      color: var(--text-secondary);
+    }
+    .chip-btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .chip-in { background: rgba(1,157,244,0.12); border: 1px solid rgba(1,157,244,0.42); color: #82DAFF; }
+    .chip-in:hover { background: rgba(1,157,244,0.28); color: var(--text-primary); }
+    .chip-out { background: rgba(230,55,128,0.12); border: 1px solid rgba(230,55,128,0.42); color: #FF9EC6; }
+    .chip-out:hover { background: rgba(230,55,128,0.28); color: var(--text-primary); }
+
+    details.acc {
+      background: var(--bg-card);
+      border: 1px solid #173660;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    details.acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary:hover { background: rgba(1, 157, 244, 0.08); }
+    details.acc[open] summary { border-bottom: 1px solid #153159; color: var(--o2-cyan-bright); }
+    .acc-body { padding: 10px 12px; font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+    .search-input {
+      width: 100%;
+      background: #041124;
+      border: 1px solid #1E3F6E;
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--o2-cyan); }
+
+    /* FLOATING TOOLTIP */
+    #edge-tooltip {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      max-width: 310px;
+      background: rgba(4, 17, 36, 0.96);
+      border: 1px solid #2A5694;
+      border-radius: 9px;
+      padding: 9px 11px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+      font-size: 11px;
+    }
+    #edge-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #061730; }
+    ::-webkit-scrollbar-thumb { background: #1A3A68; border-radius: 999px; }
+
+    @media (max-width: 1080px) {
+      .inspector-panel {
+        position: absolute;
+        right: 0; top: 0; bottom: 0;
+        width: min(410px, 94vw);
+        box-shadow: -12px 0 36px rgba(0,0,0,0.6);
+      }
+      .inspector-body { width: 100%; }
+      .inspector-panel.collapsed { transform: translateX(100%); width: min(410px, 94vw); }
+      .nav-hint { display: none; }
+      .minimap-wrap { width: 132px; height: 94px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER: Normal flex child — physically impossible to overlap diagram -->
+    <header class="app-header">
+      <div class="header-bubble" style="width:140px;height:140px;top:-58px;left:210px;"></div>
+      <div class="header-bubble" style="width:92px;height:92px;bottom:-42px;right:340px;"></div>
+      <div class="header-bubble" style="width:68px;height:68px;top:6px;right:48px;"></div>
+
+      <div class="brand-group">
+        <div class="o2-badge" aria-label="HR">HR</div>
+        <div class="brand-text">
+          <h1>Enterprise Agentic HR — 6-Pillar Production Topology</h1>
+          <p>Reference Architecture · Latency, Security, Quality, Cost, Stability &amp; Scalability</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="control-group" role="group" aria-label="Walkthrough stepper">
+          <button id="btn-prev" class="ctrl-btn" title="Previous (←)">&larr; Prev</button>
+          <span id="step-counter" class="step-counter">0 / 15</span>
+          <button id="btn-next" class="ctrl-btn primary" title="Next (→)">Next &rarr;</button>
+        </div>
+
+        <button id="btn-async" class="ctrl-btn loop-toggle" aria-pressed="false" title="Highlight Async Queue, OTel & Offline FAQ Loop">
+          <span class="dot"></span>
+          <span>Async &amp; Offline Loop</span>
+        </button>
+
+        <div class="control-group" role="group" aria-label="Zoom controls">
+          <button id="btn-zoom-out" class="ctrl-btn zoom-icon" title="Zoom out">&minus;</button>
+          <button id="btn-zoom-pct" class="ctrl-btn zoom-pct" title="Reset 100%">100%</button>
+          <button id="btn-zoom-in" class="ctrl-btn zoom-icon" title="Zoom in">+</button>
+          <button id="btn-fit" class="ctrl-btn primary" title="Fit diagram (R)">Fit</button>
+        </div>
+
+        <button id="btn-panel-toggle" class="ctrl-btn panel-toggle active" aria-pressed="true" title="Toggle Inspector">
+          <span>Inspector</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SLIM SECONDARY PILLAR FILTER BAR -->
+    <div class="pillar-bar">
+      <div class="pillar-pills" role="group" aria-label="Filter by architecture pillar">
+        <button class="pillar-pill active" data-pillar="all">All (15)</button>
+        <button class="pillar-pill" data-pillar="latency">&#9889; Latency</button>
+        <button class="pillar-pill" data-pillar="security">&#128274; Security</button>
+        <button class="pillar-pill" data-pillar="performance">&#127919; Performance</button>
+        <button class="pillar-pill" data-pillar="cost">&#128176; Cost</button>
+        <button class="pillar-pill" data-pillar="stability">&#128737;&#65039; Stability</button>
+        <button class="pillar-pill" data-pillar="scalability">&#128200; Scalability</button>
+      </div>
+      <div class="legend-inline" aria-hidden="true">
+        <span class="legend-item"><span class="legend-dot" style="background:#019DF4"></span>Incoming</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#E63780"></span>Outgoing</span>
+        <span class="legend-item"><span class="legend-dash"></span>Async / Offline</span>
+      </div>
+    </div>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <!-- FREE-CANVAS STAGE -->
+      <div id="canvas-stage" class="canvas-stage" role="region" aria-label="Interactive Six-Pillar Production Topology Canvas">
+        <div id="camera-layer" class="camera-layer">
+          <svg id="topology-svg" viewBox="0 0 1540 1200" width="1540" height="1200" role="img" aria-label="O2 Agentic HR Six-Pillar Production Topology">
+            <defs>
+              <marker id="arrow-idle" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 7.5 4 L 0 7 L 1.7 4 z" fill="#3D5E8C" />
+              </marker>
+              <marker id="arrow-in" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 7.5 4 L 0 7 L 1.7 4 z" fill="#019DF4" />
+              </marker>
+              <marker id="arrow-out" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 7.5 4 L 0 7 L 1.7 4 z" fill="#E63780" />
+              </marker>
+              <marker id="arrow-async" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 7.5 4 L 0 7 L 1.7 4 z" fill="#F59E0B" />
+              </marker>
+              <marker id="arrow-pillar" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 7.5 4 L 0 7 L 1.7 4 z" fill="#5CE1FF" />
+              </marker>
+
+              <filter id="glow-cyan" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="1.8" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <filter id="glow-magenta" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="1.8" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <filter id="glow-amber" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="1.8" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+
+            <g id="zones-layer"></g>
+            <g id="edges-layer"></g>
+            <g id="nodes-layer"></g>
+          </svg>
+        </div>
+
+        <!-- INTERACTIVE MINIMAP -->
+        <div id="minimap-wrap" class="minimap-wrap" title="Click or drag to pan">
+          <span class="minimap-label">Map</span>
+          <svg id="minimap-svg" viewBox="0 0 1540 1200" preserveAspectRatio="xMidYMid meet">
+            <g id="minimap-zones"></g>
+            <g id="minimap-nodes"></g>
+            <rect id="minimap-viewport-rect" x="0" y="0" width="1540" height="1200" />
+          </svg>
+        </div>
+
+        <div id="nav-hint" class="nav-hint">
+          Drag anywhere to pan &middot; Scroll to zoom &middot; Double-click to fit &middot; Click any block to inspect
+        </div>
+      </div>
+
+      <!-- RIGHT: COLLAPSIBLE BILINGUAL INSPECTOR -->
+      <aside id="inspector-panel" class="inspector-panel">
+        <div class="inspector-top">
+          <div class="inspector-title">
+            <span class="status-dot"></span>
+            <span id="inspector-header-label">Architecture Inspector</span>
+          </div>
+          <div class="lang-toggle" role="group" aria-label="Language switch">
+            <button id="lang-en" class="lang-btn active">EN</button>
+            <button id="lang-de" class="lang-btn">DE</button>
+          </div>
+        </div>
+        <div class="inspector-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="node" id="tab-node">Node</button>
+          <button class="tab-btn" data-tab="pillars" id="tab-pillars">6 Pillars</button>
+          <button class="tab-btn" data-tab="adrs" id="tab-adrs">ADRs</button>
+          <button class="tab-btn" data-tab="prep" id="tab-prep">Eval &amp; Gates</button>
+        </div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- FLOATING EDGE TOOLTIP -->
+  <div id="edge-tooltip">
+    <div id="tt-route" class="font-mono" style="font-weight:700;color:#F0F6FC;margin-bottom:2px;"></div>
+    <div id="tt-label" style="color:#5CE1FF;font-weight:600;margin-bottom:2px;"></div>
+    <div id="tt-desc" style="color:#A8C3E0;line-height:1.4;"></div>
+  </div>
+
+  <script>
+    (() => {
+      const WORLD_W = 1540;
+      const WORLD_H = 1200;
+      const MIN_ZOOM = 0.35;
+      const MAX_ZOOM = 2.8;
+      const DRAG_THRESHOLD = 5;
+      const svgNS = 'http://www.w3.org/2000/svg';
+
+      // ================================================================
+      // 1. ZONES (Exact Section 3.3 Swimlanes)
+      // ================================================================
+      const ZONES = [
+        { id: 'z1', x: 118, y: 42,  w: 1300, h: 196, label: '1. Edge, Security & Cost Shield  (Latency < 60ms)', stroke: 'rgba(1,157,244,0.42)', fill: 'rgba(1,157,244,0.045)', badgeBg: '#062040', badgeText: '#5CE1FF' },
+        { id: 'z2', x: 118, y: 292, w: 390,  h: 198, label: '2. Zero-Risk Fast Path  (Cost ↓ · Latency ↓ · Security ↑)', stroke: 'rgba(16,185,129,0.44)', fill: 'rgba(16,185,129,0.045)', badgeBg: '#062C26', badgeText: '#6EE7B7' },
+        { id: 'z3', x: 560, y: 292, w: 858,  h: 198, label: '3. Stateless Horizontally Scaled Runtime  (Scalability · Stability)', stroke: 'rgba(129,140,248,0.44)', fill: 'rgba(129,140,248,0.045)', badgeBg: '#191D48', badgeText: '#C7D2FE' },
+        { id: 'z4', x: 280, y: 546, w: 1138, h: 312, label: '4. Parallel Grounded Data & Model Tier  (Performance · Stability · Security)', stroke: 'rgba(56,189,248,0.4)', fill: 'rgba(56,189,248,0.035)', badgeBg: '#0A2546', badgeText: '#7DD3FC' },
+        { id: 'z5', x: 118, y: 922, w: 1300, h: 184, label: '5. Validation, Async Ops & Offline Learning  (Quality · Cost ↓)', stroke: 'rgba(245,158,11,0.42)', fill: 'rgba(245,158,11,0.038)', badgeBg: '#322108', badgeText: '#FCD34D' }
+      ];
+
+      const PILLAR_COLORS = {
+        latency: '#38BDF8',
+        security: '#10B981',
+        performance: '#818CF8',
+        cost: '#F59E0B',
+        stability: '#2DD4BF',
+        scalability: '#E63780'
+      };
+
+      // ================================================================
+      // 2. ALL 15 NODES
+      // ================================================================
+      const NODES = [
+        { id: 'U',     step: '01', x: 148,  y: 98,  w: 230, h: 102, title: 'Employee / HR Specialist', sub: 'Teams · Portal · UKG UI', spec: 'Art. 50(1) AI Disclosure', border: '#019DF4', pillars: ['security', 'latency'], wave: 'Pilot 1 → All' },
+        { id: 'APIM',  step: '02', x: 454,  y: 98,  w: 245, h: 102, title: 'Azure APIM / Gateway', sub: 'Entra JWT Auth · Rate Limit', spec: 'Length Cap · oid Cache Key', border: '#019DF4', pillars: ['security', 'latency', 'cost', 'stability'], wave: 'Pilot 1' },
+        { id: 'GUARD', step: '03', x: 774,  y: 98,  w: 255, h: 102, title: 'Input Guardrail', sub: 'Prompt Shields / Laya Guard', spec: 'Blocks abuse · Art. 9 pre-scan', border: '#019DF4', pillars: ['security', 'cost', 'stability'], wave: 'Pilot 1 / 2a' },
+        { id: 'ROUTE', step: '04', x: 1104, y: 98,  w: 280, h: 102, title: 'System-1 Intent Router', sub: 'Self-hosted Laya in VNet', spec: 'Sub-50ms · Zero text gen', border: '#019DF4', pillars: ['latency', 'cost', 'performance', 'security'], wave: 'Pilot 1' },
+
+        { id: 'FAQ',   step: '05', x: 150,  y: 348, w: 326, h: 110, title: 'Curated HR-Approved FAQ DB', sub: 'Keyed by lang + site + version', spec: '0 LLM calls · < 100ms · 0 leak', border: '#10B981', pillars: ['latency', 'cost', 'security', 'performance'], wave: 'Pilot 1' },
+
+        { id: 'ORCH',  step: '06', x: 594,  y: 342, w: 380, h: 118, title: 'Stateless Orchestrator Containers', sub: 'Agent Framework 1.x · Container Apps / AKS', spec: 'Hard Budgets: steps, tokens, 8–12s', border: '#818CF8', pillars: ['scalability', 'stability', 'cost', 'security'], wave: 'Pilot 1 → 2b' },
+        { id: 'STATE', step: '07', x: 1084, y: 342, w: 300, h: 118, title: 'External State Store', sub: 'Cosmos DB / PostgreSQL', spec: 'Session · Task · Idempotency Keys', border: '#818CF8', pillars: ['scalability', 'stability', 'security'], wave: 'Wave 1b / 2a' },
+
+        { id: 'FIQ',   step: '08', x: 314,  y: 602, w: 280, h: 104, title: 'Foundry IQ (EU)', sub: 'Hybrid RRF (k=60) + Reranker', spec: 'Non-PII #1 · Active Date/Site', border: '#38BDF8', pillars: ['performance', 'security', 'latency'], wave: 'Pilot 1' },
+        { id: 'HRAPI', step: '09', x: 646,  y: 602, w: 300, h: 104, title: 'SAP SF OBO + UKG Proxy', sub: 'Entra OBO / SAML · JWT→emp_id', spec: 'Retry + Circuit Breaker · Fallback', border: '#10B981', pillars: ['security', 'stability', 'performance'], wave: 'Wave 1b / 2a' },
+        { id: 'GW',    step: '10', x: 1020, y: 602, w: 350, h: 104, title: 'Model Selector Gateway', sub: 'EU Data Zone / Germany West Central', spec: 'ContentLogging=false · Cascade', border: '#E63780', pillars: ['cost', 'security', 'latency', 'scalability'], wave: 'Pilot 1' },
+        { id: 'SM',    step: '11', x: 990,  y: 746, w: 196, h: 90,  title: 'Small Fast Model', sub: 'Simple / Extraction', spec: '+ Prefix Caching', border: '#38BDF8', pillars: ['cost', 'latency'], wave: 'Pilot 1' },
+        { id: 'LG',    step: '12', x: 1208, y: 746, w: 196, h: 90,  title: 'Large Model · PTU', sub: 'Complex Reasoning', spec: 'EU Standard Spillover', border: '#E63780', pillars: ['performance', 'scalability', 'stability'], wave: 'Pilot 1 → 2a' },
+
+        { id: 'VAL',   step: '13', x: 152,  y: 974, w: 660, h: 104, title: 'Layered Output Validator (6 Deterministic Checks)', sub: 'Syntax · Pydantic · Domain/Math · Chunk-ID · Auth · Art. 9 / URL Filter', spec: 'Stream progress · Buffer sensitive claims', border: '#14B8A6', pillars: ['performance', 'security', 'stability'], wave: 'Pilot 1' },
+        { id: 'QUEUE', step: '14', x: 856,  y: 974, w: 256, h: 104, title: 'Async Queue & Workers', sub: 'Quarantined Zero-Tool Parser', spec: 'PDF/AU redaction · Batch jobs', border: '#F59E0B', pillars: ['scalability', 'security', 'stability', 'latency'], wave: 'Phase 2a' },
+        { id: 'OTL',   step: '15', x: 1148, y: 974, w: 244, h: 104, title: 'App Insights (OTel)', sub: 'PII-Redacted · Aggregated', spec: 'BetrVG § 87(1)(6) Safe', border: '#F59E0B', pillars: ['security', 'cost', 'performance'], wave: 'Pilot 1' }
+      ];
+
+      // ================================================================
+      // 3. ZERO-CROSSING ORTHOGONAL EDGES (21 Edges)
+      // ================================================================
+      const EDGES = [
+        // Zone 1 horizontal chain
+        { id: 'e_u_apim',     from: 'U',     to: 'APIM',  d: 'M 378 149 L 454 149', label: 'HTTPS / SSO', lx: 416, ly: 135, desc: 'Authenticated Teams, Portal, or UKG UI request' },
+        { id: 'e_apim_guard', from: 'APIM',  to: 'GUARD', d: 'M 699 149 L 774 149', label: 'Verified JWT', lx: 736, ly: 135, desc: 'Entra ID JWT validated, rate-limited & length-capped' },
+        { id: 'e_guard_rt',   from: 'GUARD', to: 'ROUTE', d: 'M 1029 149 L 1104 149', label: 'Clean Input', lx: 1066, ly: 135, desc: 'Prompt Shields & Art. 9 pre-scan passed' },
+
+        // Route fan-out (strictly zero-crossing)
+        { id: 'e_rt_faq',     from: 'ROUTE', to: 'FAQ',   d: 'M 1170 200 L 1170 254 L 313 254 L 313 348', label: 'Verified General FAQ (lang+site+ver)', lx: 640, ly: 254, desc: 'Fast-path bypass with 0 LLM calls & <100ms latency' },
+        { id: 'e_rt_orch',    from: 'ROUTE', to: 'ORCH',  d: 'M 1310 200 L 1310 274 L 784 274 L 784 342', label: 'Policy / Personal / Case / Payroll', lx: 1045, ly: 274, desc: 'Isolated domain dispatch via System-1 router (<50ms)' },
+
+        // Bidirectional ORCH <-> STATE (separate parallel lanes)
+        { id: 'e_orch_state', from: 'ORCH',  to: 'STATE', d: 'M 974 382 L 1084 382', label: 'Write / Idempotency', lx: 1029, ly: 368, desc: 'Persist task step, pending approval & idempotency key' },
+        { id: 'e_state_orch', from: 'STATE', to: 'ORCH',  d: 'M 1084 422 L 974 422', label: 'Load Session', lx: 1029, ly: 438, desc: 'Fetch isolated session & business task state' },
+
+        // ORCH parallel fan-out to Zone 4
+        { id: 'e_orch_fiq',   from: 'ORCH',  to: 'FIQ',   d: 'M 690 460 L 690 514 L 454 514 L 454 602', label: 'Parallel Read', lx: 560, ly: 514, desc: 'Hybrid RRF + metadata-filtered policy search' },
+        { id: 'e_orch_hr',    from: 'ORCH',  to: 'HRAPI', d: 'M 796 460 L 796 602', label: 'OBO / Proxy', lx: 796, ly: 514, desc: 'Named-user SF OData v2 & UKG PEP Proxy call' },
+        { id: 'e_orch_gw',    from: 'ORCH',  to: 'GW',    d: 'M 902 460 L 902 514 L 1195 514 L 1195 602', label: 'Model Cascade', lx: 1048, ly: 514, desc: 'EU-locked LLM call within hard token budget' },
+
+        // GW fan-out to SM / LG
+        { id: 'e_gw_sm',      from: 'GW',    to: 'SM',    d: 'M 1088 706 L 1088 746', label: 'Simple', lx: 1088, ly: 726, desc: 'Routine extraction & classification (+ prefix cache)' },
+        { id: 'e_gw_lg',      from: 'GW',    to: 'LG',    d: 'M 1306 706 L 1306 746', label: 'Complex', lx: 1306, ly: 726, desc: 'Multi-evidence synthesis on PTU + EU spillover' },
+
+        // All grounded outputs -> VAL (strictly zero-crossing)
+        { id: 'e_faq_val',    from: 'FAQ',   to: 'VAL',   d: 'M 220 458 L 220 974', label: 'Verified FAQ', lx: 220, ly: 700, desc: 'Direct zero-LLM verified answer into validator' },
+        { id: 'e_fiq_val',    from: 'FIQ',   to: 'VAL',   d: 'M 454 706 L 454 974', label: 'Chunk-ID Evidence', lx: 454, ly: 896, desc: 'Top-k chunks with valid_from, version & ukg_url' },
+        { id: 'e_hr_val',     from: 'HRAPI', to: 'VAL',   d: 'M 700 706 L 700 974', label: 'Typed Facts', lx: 700, ly: 896, desc: 'Pydantic projections or honest unavailable status' },
+        { id: 'e_sm_val',     from: 'SM',    to: 'VAL',   d: 'M 1088 836 L 1088 882 L 760 882 L 760 974', label: 'Small Draft', lx: 924, ly: 882, desc: 'Fast structured output pending 6-layer validation' },
+        { id: 'e_lg_val',     from: 'LG',    to: 'VAL',   d: 'M 1306 836 L 1306 898 L 792 898 L 792 974', label: 'Large Draft', lx: 1050, ly: 898, desc: 'Complex reasoning draft pending validation' },
+
+        // Outer-left wrap: VAL -> U
+        { id: 'e_val_u',      from: 'VAL',   to: 'U',     d: 'M 180 1078 L 180 1166 L 38 1166 L 38 149 L 148 149', label: 'Stream progress · Buffer validated facts', lx: 38, ly: 600, vertical: true, desc: 'Release policy: progress streamed live, claims buffered' },
+
+        // Async / OTel / Offline Learning Loop (dashed amber)
+        { id: 'e_orch_q',     from: 'ORCH',  to: 'QUEUE', d: 'M 948 342 L 948 320 L 1446 320 L 1446 946 L 984 946 L 984 974', label: 'Async Batch / Parsing', lx: 1215, ly: 946, isAsync: true, desc: 'Offload PDF/attachment parsing to quarantined zero-tool workers' },
+        { id: 'e_orch_otl',   from: 'ORCH',  to: 'OTL',   d: 'M 962 342 L 962 306 L 1482 306 L 1482 1026 L 1392 1026', label: 'PII-Redacted OTel', lx: 1482, ly: 640, vertical: true, isAsync: true, desc: 'Aggregated operational spans only (BetrVG § 87(1)(6) safe)' },
+        { id: 'e_otl_faq',    from: 'OTL',   to: 'FAQ',   d: 'M 1270 1078 L 1270 1134 L 76 1134 L 76 403 L 150 403', label: 'Offline AI Clustering + HR Specialist Approval → FAQ', lx: 670, ly: 1134, isAsync: true, desc: 'Continuously shrinks future LLM spend with zero live cache leaks' }
+      ];
+
+      // ================================================================
+      // 4. COMPLETE BILINGUAL NODE DOCUMENTATION (All 15 Nodes)
+      // ================================================================
+      const NODE_DOCS = {
+        U: {
+          titleEn: 'Employee / HR Specialist',
+          titleDe: 'Mitarbeitende / HR-Fachkraft',
+          zone: 'Zone 1 · Edge',
+          enDesc: 'Entry point via Teams, internal Portal, or UKG UI. Displays the mandatory EU AI Act Art. 50(1) disclosure banner from session start (in force since Aug 2, 2026).',
+          deDesc: 'Einstiegspunkt über Microsoft Teams, Mitarbeiterportal oder die UKG-Oberfläche. Zeigt ab Sitzungsbeginn den verpflichtenden Transparenzhinweis nach EU AI Act Art. 50(1) an (wirksam seit 2. August 2026).',
+          contract: 'In: User message (DE/EN) · Out: Trusted session token + UX streamed progress & validated claims.',
+          without: 'Non-compliance with EU AI Act Art. 50(1) transparency duties and zero clear expectation setting for bilingual staff across 70+ nationalities.',
+          compliance: 'EU AI Act (2026/1744) Art. 50(1) disclosure · Art. 5 emotion/sentiment recognition hard-banned (since Feb 2025).',
+          rationale: 'Clear AI disclosure from turn one sets honest expectations for a multilingual workforce while keeping emotion/sentiment inference strictly off.'
+          fmIds: [9],
+          mini: 'edge'
+        },
+        APIM: {
+          titleEn: 'Azure APIM / Gateway',
+          titleDe: 'API-Gateway & Entra-ID-Auth (APIM)',
+          zone: 'Zone 1 · Edge',
+          enDesc: 'Verifies Entra ID JWT tokens, enforces rate limits & payload length caps, and creates a trusted RequestEnvelope. All token caches are keyed strictly by (tenant_id, oid, scope).',
+          deDesc: 'Prüft das Microsoft-Entra-ID-JWT-Token, erzwingt Rate-Limits sowie Längenbegrenzungen zum Kostenschutz und erstellt einen vertrauenswürdigen RequestEnvelope (oid, tenant, role, lang, deadline_ms).',
+          contract: 'In: HTTPS + Entra ID Token · Out: RequestEnvelope (oid, tenant_id, role_group, lang, budgets, correlation_id). Failure: Reject unauthenticated; never fall back to shared admin.',
+          without: 'Generic token cache keys risk serving User A’s SAP token to User B (Failure Mode #2), and uncapped payloads explode token costs.',
+          compliance: 'DSGVO / BDSG § 26 access control · Zero shared service principals for personal data.',
+          rationale: 'Identity must come from the verified server-side JWT, never from model text; binding token cache keys to (tenant_id, oid, scope) prevents cross-user collisions.'
+          fmIds: [1, 2],
+          mini: 'edge'
+        },
+        GUARD: {
+          titleEn: 'Input Guardrail (Prompt Shields / Laya)',
+          titleDe: 'Eingangs-Guardrail (Input Filter)',
+          zone: 'Zone 1 · Edge',
+          enDesc: 'Pre-scans incoming text using Azure Prompt Shields or a fine-tuned self-hosted Laya classifier to block obvious abuse, oversized payloads, and flag Art. 9 sensitive inputs.',
+          deDesc: 'Prüft eingehende Nachrichten über Azure Prompt Shields oder einen selbst gehosteten Laya-Klassifikator auf Prompt Injections, übergroße Payloads und DSGVO-Art.-9-Merkmale (z. B. AU-Bescheinigungen).',
+          contract: 'In: Verified RequestEnvelope + raw text · Out: Clean text + risk flags. Remember: backend RBAC/PEP is the real security wall.',
+          without: 'Malicious text inside tickets/messages reaches downstream models unscreened, raising abuse and cost risk.',
+          compliance: 'DSGVO Art. 9 (health/disability/Kirchensteuer pre-scan) · Defense-in-depth alongside backend enforcement.',
+          rationale: 'Fast ingress screening lowers cost and injection exposure as defense-in-depth, while backend RBAC and PEP proxies remain the hard security boundary.'
+          fmIds: [7, 12],
+          mini: 'edge'
+        },
+        ROUTE: {
+          titleEn: 'System-1 Intent Router (Laya in VNet)',
+          titleDe: 'System-1 Intent-Router (Laya im VNet)',
+          zone: 'Zone 1 · Edge',
+          enDesc: 'Self-hosted open-weights single-forward-pass classifier (Laya) inside Azure VNet (< 50ms, zero text generation). Routes to FAQ fast path or isolated specialists; hard-blocks Kündigung, Abmahnung, legal/tax, and Talent scoring.',
+          deDesc: 'Selbst gehosteter Single-Forward-Pass-Klassifikator (Open Weights, < 50 ms im eigenen EU-VNet, ohne Textgenerierung). Leitet Routine-FAQs direkt weiter und eskaliert Kündigung, Abmahnung, Steuer/Recht oder Talent-Scoring sofort.',
+          contract: 'In: Clean input · Out: Enum route (FAQ | POLICY_RAG | ESS_READ | CASE_ASSIST | PAYROLL_EXPLAIN | CLARIFY | ESCALATE).',
+          without: 'Generative routing adds seconds of latency and extra cost per message; multi-hop AutoGen group chat compounds errors (0.95¹⁰ ≈ 60%).',
+          compliance: 'Self-hosted in EU VNet (unlike external SaaS Jev) so zero employee text leaves the enterprise EU landing zone.',
+          rationale: 'Sub-50ms typed routing avoids paying generative LLM latency just to classify intent, and keeping Laya self-hosted inside the VNet prevents EU data egress.'
+          fmIds: [6, 9],
+          mini: 'route'
+        },
+        FAQ: {
+          titleEn: 'Curated HR-Approved FAQ DB',
+          titleDe: 'Kuratierte HR-FAQ-Datenbank',
+          zone: 'Zone 2 · Zero-Risk Fast Path',
+          enDesc: 'Serves verified top routine HR questions in < 100ms with 0 LLM calls and 0 cross-user leak risk. Populated offline by AI clustering of anonymized questions + HR Specialist sign-off.',
+          deDesc: 'Beantwortet freigegebene Standardfragen in < 100 ms mit 0 LLM-Aufrufen und 0 % Datenleck-Risiko. Gespeist über anonymisiertes Offline-Clustering und explizite Freigabe durch HR-Fachleute (schlüsselt nach lang + site + version).',
+          contract: 'In: Verified General FAQ intent (lang + site + version) · Out: Pre-approved answer + immutable UKG link.',
+          without: 'Live cross-user semantic caching risks leaking one employee’s personal data or caching hallucinations under GDPR.',
+          compliance: 'Eliminates live shared response caches (ADR-07) while delivering continuous cost reduction safely.',
+          rationale: 'Banning live cross-user response caches eliminates cache-leak risk under GDPR while continuously lowering LLM spend via human-curated FAQs.'
+          fmIds: [3, 4],
+          mini: 'faq'
+        },
+        ORCH: {
+          titleEn: 'Stateless Orchestrator Containers',
+          titleDe: 'Zustandslose Orchestrator-Container',
+          zone: 'Zone 3 · Runtime',
+          enDesc: 'Deterministic Python state-machine orchestrator (Agent Framework 1.x) on auto-scaled Container Apps/AKS. Enforces hard budgets (2–3 calls ESS, ≤5 Case Assist, 8–12s deadline) and splits domains solely along PII/BV boundaries.',
+          deDesc: 'Deterministische Python-Zustandsmaschine (Microsoft Agent Framework 1.x) auf autoskalierenden Container Apps / AKS. Erzwingt harte Budgets (max_steps, Tokens, 8–12 s ESS-Frist, Loop-Stopp) und trennt Domänen strikt nach PII- und BV-Grenzen.',
+          contract: 'In: RequestEnvelope + route · Out: Parallel grounded reads, model calls, async queue jobs, and PII-redacted OTel spans.',
+          without: 'Unbounded loops burn budgets, sticky in-memory state blocks horizontal scaling, and sequential agent hops grow context quadratically (10 steps ≈ 20×).',
+          compliance: 'Avoids archived AutoGen (Nov 2026) and maintenance-mode Semantic Kernel multi-agent builds. Separates Pilot 1 from Case Assist & Payroll.',
+          rationale: 'Start with predictable workflows and split agents only for permission/compliance isolation—never open-ended multi-agent chat where errors compound.'
+          fmIds: [5, 8, 10, 11],
+          mini: 'orch'
+        },
+        STATE: {
+          titleEn: 'External State Store (Cosmos DB / PostgreSQL)',
+          titleDe: 'Externer Zustandsspeicher (Cosmos / PG)',
+          zone: 'Zone 3 · Runtime',
+          enDesc: 'Decouples conversation, task, and operation state from the prompt window. Stores pending human approvals and persistent Idempotency Keys so API timeouts reconcile cleanly instead of duplicating HR tickets.',
+          deDesc: 'Trennt Konversations-, Aufgaben- und Betriebsstatus sauber vom Prompt-Kontextfenster. Speichert ausstehende menschliche Freigaben und persistente Idempotency-Keys gegen doppelte UKG-Tickets bei Timeouts.',
+          contract: 'Parallel lanes: ORCH → STATE (Write / Idempotency) · STATE → ORCH (Load Session). Business truth stays in SAP/UKG.',
+          without: 'In-memory session state blocks auto-scaling, and timeouts on UKG writes silently create duplicate HR tickets (Failure Mode #11).',
+          compliance: 'Never duplicates authoritative SAP/UKG employee records into ungoverned free-text memory (DSGVO Art. 15/17 safe).',
+          rationale: 'Keeping session state outside containers enables horizontal scaling and crash recovery, while idempotency keys make retries safe.'
+          fmIds: [11],
+          mini: 'state'
+        },
+        FIQ: {
+          titleEn: 'Foundry IQ (EU) — Hybrid RRF + Reranker',
+          titleDe: 'Foundry IQ (EU · Hybrid-RAG)',
+          zone: 'Zone 4 · Grounded Data',
+          enDesc: 'Physically separated non-PII Foundry IQ instance (replacing retired Azure OpenAI On Your Data). Runs Hybrid RRF (k=60) + reranker with strict pre-retrieval filters for active dates, legal entity, site_scope, and language.',
+          deDesc: 'Physisch getrennte Non-PII-Suchinstanz für aktive HR-Richtlinien und Betriebsvereinbarungen. Nutzt Hybridsuche (Vektor + BM25 über RRF k=60) + Reranker sowie strikte Vorab-Filter auf status=active, Gültigkeitsdatum, Standort und Sprache.',
+          contract: 'In: Query + server-derived metadata filters · Out: Top-k chunks with immutable chunk_id, doc_version, valid_from, ukg_url.',
+          without: 'Superseded 2023 policies mix with 2026 BVs (FM #3), Retail branch gets HQ policy (FM #4), or exact German terms are missed.',
+          compliance: 'Physical instance separation (#1 non-PII vs #2 HR-only) because per-index RBAC does not hide search object metadata.',
+          rationale: 'Physical separation isolates public policies from sensitive HR runbooks, and pre-retrieval metadata filters prevent superseded PDFs from entering model context.'
+          fmIds: [3, 4],
+          mini: 'fiq'
+        },
+        HRAPI: {
+          titleEn: 'SAP SF OBO + UKG PEP Proxy',
+          titleDe: 'SAP SF OBO + UKG Backend-Proxy',
+          zone: 'Zone 4 · Grounded Data',
+          enDesc: 'Asymmetric identity propagation: SAP SF EC OData v2 (EmpJob, PerPersonal, EmployeeDataReplicationConfirmation) via Entra ID OBO → SAP IAS/RBP; UKG HRSD APIv2 via deterministic Python PEP Proxy mapping JWT oid → employee_id.',
+          deDesc: 'Asymmetrische Identitätsweitergabe: SAP SuccessFactors über Entra ID OBO → SAML/IAS für benutzerbezogene RBP. UKG HRSD APIv2 hinter einem deterministischen PEP-Proxy, der employee_id direkt aus dem geprüften JWT ableitet.',
+          contract: 'Bounded retries with jitter + Circuit breaker on HTTP 429/503 → honest "temporarily unavailable" status (never guess a number).',
+          without: 'Shared admin keys expose colleague salaries, opaque SAP throttling crashes requests (FM #10), or missing replication context confuses payroll timing (FM #5).',
+          compliance: 'Zero SAP Admin mode · Zero public ECP self-service wage-type API assumed · Read-only default.',
+          rationale: 'Never run on a shared admin credential; pair delegated RBP in SuccessFactors with a strict JWT-backed proxy for app-scoped UKG credentials.'
+          fmIds: [1, 2, 5, 10],
+          mini: 'hrapi'
+        },
+        GW: {
+          titleEn: 'Model Selector Gateway (EU Data Zone)',
+          titleDe: 'Model-Selector-Gateway (EU-Zone)',
+          zone: 'Zone 4 · Model Tier',
+          enDesc: 'EU-locked gateway enforcing Azure Policy "Disable global deployments" and Modified Abuse Monitoring (ContentLogging=false, verified via az CLI). Cascades simple tasks to SM and complex reasoning to LG.',
+          deDesc: 'EU-gesperrtes Modell-Gateway (Azure Policy: Global Deployments deaktiviert, ContentLogging=false verifiziert). Leitet einfache Extraktionen per Model Cascade ans kleine Modell und komplexe Synthese ans große Modell.',
+          contract: 'In: Budgeted prompt + complexity score · Out: Routed model call inside Private Link + BYO VNet (/24 subnet).',
+          without: 'Using frontier models for simple lookups explodes cost (3–4× savings lost), and unverified regions violate DSGVO residency.',
+          compliance: 'EU Data Zone / Germany West Central · ContentLogging=false verified before ANY PII enters Foundry.',
+          rationale: 'Enforcing EU Data Zone pinning, Private Link, and ContentLogging=false satisfies DPO/GDPR requirements before any personal HR context is processed.'
+          fmIds: [12],
+          mini: 'gw'
+        },
+        SM: {
+          titleEn: 'Small Fast Model (+ Prefix Caching)',
+          titleDe: 'Kleines Schnellmodell (+ Prefix-Cache)',
+          zone: 'Zone 4 · Model Tier',
+          enDesc: 'Handles routine extraction, classification, and short summaries with provider Prefix Caching enabled for static system prompts and JSON schemas.',
+          deDesc: 'Übernimmt strukturierte Extraktion (JSON/Pydantic), Klassifikation und kurze Zusammenfassungen mit aktiviertem Prefix-Caching für statische System-Prompts und Tool-Schemas.',
+          contract: 'Fast decoding, low output token cap · Escalates to LG only on low confidence or complex multi-source reasoning.',
+          without: 'Overpaying for frontier reasoning tokens on simple extraction increases both latency and unit cost.',
+          compliance: 'EU-pinned deployment with zero raw-prompt logging.',
+          rationale: 'Provider prefix caching safely reuses static prompt computation across requests without ever sharing user responses.'
+          fmIds: [],
+          mini: 'gw'
+        },
+        LG: {
+          titleEn: 'Large Model · PTU + EU Spillover',
+          titleDe: 'Großes Modell · PTU + EU-Spillover',
+          zone: 'Zone 4 · Model Tier',
+          enDesc: 'Reserved for complex multi-evidence reasoning. Runs on Provisioned Throughput Units (PTU, ≤ 70% target utilization headroom) with EU Standard Spillover for burst traffic.',
+          deDesc: 'Reserviert für komplexe Mehrfach-Evidenz-Synthese auf Provisioned Throughput Units (PTU, Zielauslastung ≤ 70 % für Latenz-Headroom) mit EU-Standard-Spillover für Lastspitzen.',
+          contract: 'Max output tokens strictly bounded because decoding is the slowest phase (Ch. 22.4).',
+          without: 'Burst traffic triggers cascading HTTP 429 queue delays and severe p95 tail-latency spikes.',
+          compliance: 'Spillover target MUST also be EU-locked (never Global Standard).',
+          rationale: 'Reserving PTUs with EU-locked spillover prevents cascading 429 delays during peak HR cycles while bounding output length.'
+          fmIds: [],
+          mini: 'gw'
+        },
+        VAL: {
+          titleEn: 'Layered Output Validator (6 Checks)',
+          titleDe: '6-Schicht-Output-Validator',
+          zone: 'Zone 5 · Validation & Release',
+          enDesc: 'Deterministic 6-layer gate before release: Syntax → Pydantic Schema → Domain/Python Math → Chunk-ID Citation Check → Auth/Scope → Art. 9/PII & Allowlisted URLs. Streams progress live while buffering sensitive claims.',
+          deDesc: 'Deterministisches Qualitäts- und Sicherheitsgate vor der Ausgabe: Syntax → Pydantic-Schema → Fachregeln/Python-Mathematik → Chunk-ID-Prüfung → Berechtigungsscope → Art.-9-/URL-Allowlist-Filter.',
+          contract: 'Out: ACCEPTED | BOUNDED_REPAIR (max 1 retry) | ABSTAIN | ESCALATE.',
+          without: 'Hallucinated leave/pay math, uncited policy promises (eligibility ≠ approval, FM #8), or markdown-image data exfiltration (FM #7).',
+          compliance: 'Prevents unauthorized legal/tax advice and strips non-allowlisted outbound links.',
+          rationale: 'Prompting alone cannot stop hallucinations; code validates math, cited chunk IDs, and allowed links while streaming live progress events.'
+          fmIds: [3, 6, 7, 8, 9],
+          mini: 'val'
+        },
+        QUEUE: {
+          titleEn: 'Async Queue & Quarantined Parser',
+          titleDe: 'Async-Queue & Isolierter Parser',
+          zone: 'Zone 5 · Async Ops',
+          enDesc: 'Isolates heavy PDF/attachment parsing and batch jobs off the live chat path. Runs untrusted files inside a quarantined zero-tool parser that redacts Art. 9 health/AU details before reasoning.',
+          deDesc: 'Lagert schwere PDF-/Anhangsverarbeitung aus dem Live-Chat aus. Nicht vertrauenswürdige Ticket-Anhänge laufen durch einen isolierten Zero-Tool-Parser, der Art.-9-Daten vor dem LLM maskiert.',
+          contract: 'In: Untrusted ticket attachment · Out: Sanitized summary + Art. 9 redaction tags. Zero outbound HTTP or tool privileges.',
+          without: 'Blocks live chat latency, or hidden prompt injections inside AU PDFs trigger unauthorized data exfiltration (FM #7).',
+          compliance: 'Breaks Simon Willison’s Exfiltration Trifecta (ADR-06) + DSGVO Art. 9 protection.',
+          rationale: 'Running untrusted uploads in a zero-tool quarantined worker breaks the Prompt-Injection Exfiltration Trifecta by design.'
+          fmIds: [7],
+          mini: 'queue'
+        },
+        OTL: {
+          titleEn: 'PII-Redacted OTel (App Insights)',
+          titleDe: 'PII-bereinigte Telemetrie (OTel)',
+          zone: 'Zone 5 · Observability & Learning',
+          enDesc: 'Collects strictly PII-redacted, aggregated operational metrics (azure_ai_traces → App Insights). CI checks assert zero raw prompts or individual IDs exist in traces. Feeds anonymized clusters offline to HR for FAQ approval.',
+          deDesc: 'Erfasst ausschließlich anonymisierte, aggregierte Betriebskennzahlen (p95-Latenz, Groundedness, Eskalations-Recall, Kosten pro akzeptierter Aufgabe) ohne Klartext-Prompts oder Mitarbeiter-IDs (BetrVG § 87 Abs. 1 Nr. 6 konform).',
+          contract: 'Span processor strips payloads/PII before emission. Offline loop: cluster anonymized topics → HR Specialist review → Curated FAQ DB.',
+          without: 'Logging raw employee chats or HR-agent handling speeds directly violates BetrVG § 87(1)(6) and stalls Betriebsrat approval (FM #12).',
+          compliance: 'BetrVG § 87(1)(6) safe · Zero individual employee or HR-agent productivity tracking · DSGVO minimization.',
+          rationale: 'Aggregated, PII-stripped telemetry enables quality monitoring and offline FAQ discovery without triggering employee-monitoring objections.'
+          fmIds: [12],
+          mini: 'otl'
+        }
+      };
+
+      // ================================================================
+      // 5. SIX PILLARS, 10 ADRs, 7 TRADE-OFFS, 5 WAVES, 12 FAILURE MODES, PREP
+      // ================================================================
+      const PILLARS = [
+        { id: 'latency', icon: '⚡', labelEn: 'Latency', labelDe: 'Latenz (Latency)', mechEn: '• Curated FAQ DB answers top routine queries in < 100ms (0 LLM calls).\n• System-1 Router (Laya) routes in < 50ms.\n• Parallel reads (FIQ + SAP/UKG) + Prefix Caching.\n• Progress streaming + strict output token caps.', mechDe: '• Kuratierte FAQ-DB antwortet in < 100 ms (0 LLM-Aufrufe).\n• System-1-Router (Laya) routet in < 50 ms im VNet.\n• Parallele Lesezugriffe (Foundry IQ + SAP/UKG) + Prefix-Caching.\n• Live-Fortschrittsstream + strenge Output-Token-Limits.', withoutEn: 'Sequential agent hops and generative routing push p95 latency past 8–15s.', withoutDe: 'Sequenzielle Agenten-Hops und generatives Routing treiben die p95-Latenz über 8–15 Sekunden.' },
+        { id: 'security', icon: '🔒', labelEn: 'Security', labelDe: 'Sicherheit (Security)', mechEn: '• No live shared cross-user response cache.\n• Entra JWT + SAP OBO (RBP) + UKG PEP Proxy.\n• Prompt Shields / Laya Guard + zero-tool quarantined parser.\n• EU Data Zone + ContentLogging=false + Private Link + allowlisted URLs.', mechDe: '• Kein gemeinsamer Live-Response-Cache zwischen Nutzern.\n• Entra JWT im APIM + SAP OBO (RBP) + UKG-PEP-Proxy.\n• Prompt Shields / Laya Guard + Zero-Tool-Parser für Anhänge.\n• EU Data Zone + ContentLogging=false + Private Link + URL-Allowlist.', withoutEn: 'Shared admin tokens, cache leaks, or unguarded markdown links expose salaries & Art. 9 data.', withoutDe: 'Geteilte Admin-Tokens, Cache-Lecks oder ungeprüfte Links legen Gehälter und Art.-9-Daten offen.' },
+        { id: 'performance', icon: '🎯', labelEn: 'Performance (Quality)', labelDe: 'Qualität (Performance)', mechEn: '• Hybrid Retrieval (Vector + BM25 RRF k=60) + Reranker.\n• Pre-retrieval metadata filters (status=active, dates, site, lang).\n• Deterministic Python math + 6-layer Validator (Pydantic + Chunk-ID).', mechDe: '• Hybrid-Retrieval (Vektor + BM25 via RRF k=60) + Reranker.\n• Vorab-Metadatenfilter (status=active, Datum, Standort, Sprache).\n• Deterministische Python-Berechnungen + 6-Schicht-Validator.', withoutEn: 'Stale 2023 policies mix with 2026 rules, or LLM hallucinates pay/leave math.', withoutDe: 'Veraltete 2023-Richtlinien mischen sich mit 2026-Regeln oder das LLM erfindet Urlaubs-/Lohnwerte.' },
+        { id: 'cost', icon: '💰', labelEn: 'Cost', labelDe: 'Kostenkontrolle (Cost)', mechEn: '• Admission length caps + FAQ fast-path (~zero token cost).\n• Model Cascade (3–4× cheaper on routine traffic).\n• Compact tool results prevent quadratic context growth (10 steps ≈ 20×).\n• Offline AI clustering → HR-approved FAQ loop.', mechDe: '• Längenbegrenzung am Gateway + FAQ-Fast-Path (~0 Token-Kosten).\n• Model Cascade (3–4× günstiger bei Routineanfragen).\n• Kompakte Tool-Payloads verhindern quadratisches Kontextwachstum.\n• Offline-Clustering → HR-freigegebene FAQ-Schleife.', withoutEn: 'Unbounded loops resend 10k+ tokens and hit frontier models for simple FAQs.', withoutDe: 'Unbegrenzte Agenten-Loops senden 10k+ Tokens pro Schritt und nutzen teure Modelle für Standard-FAQs.' },
+        { id: 'stability', icon: '🛡️', labelEn: 'Stability (Reliability)', labelDe: 'Stabilität (Stability)', mechEn: '• Hard per-request budgets (max_steps, tool calls, deadline_ms, loop-stop).\n• Bounded retries with jitter + Circuit breaker on HTTP 429/503.\n• Operation Store + Idempotency Keys prevent duplicate UKG tickets.', mechDe: '• Harte Request-Budgets (max_steps, Tool-Calls, 8–12 s Frist, Loop-Stopp).\n• Begrenzte Retries mit Jitter + Circuit Breaker bei HTTP 429/503.\n• Operation Store + Idempotency Keys verhindern doppelte UKG-Tickets.', withoutEn: 'Runaway loops burn budgets, SAP throttling crashes calls, or timeouts duplicate tickets.', withoutDe: 'Endlosschleifen sprengen Budgets, SAP-Throttling lässt Anfragen abstürzen oder Timeouts duplizieren Tickets.' },
+        { id: 'scalability', icon: '📈', labelEn: 'Scalability', labelDe: 'Skalierbarkeit (Scalability)', mechEn: '• Stateless orchestrator containers auto-scale horizontally; state in Cosmos/PG.\n• PTU baseline (≤70% utilization) + EU Standard Spillover for bursts.\n• Async queue isolates heavy PDF ingestion & clustering from live chat.', mechDe: '• Zustandslose Orchestrator-Container skalieren horizontal; Zustand in Cosmos/PG.\n• EU-PTU-Basislast (≤ 70 % Auslastung) + EU-Standard-Spillover.\n• Asynchrone Queue isoliert schwere PDF-Läufe vom Live-Chat.', withoutEn: 'Sticky in-memory state blocks scaling, and bursts trigger cascading HTTP 429 delays.', withoutDe: 'Lokaler In-Memory-Zustand blockiert Auto-Scaling und Lastspitzen erzeugen kaskadierende 429-Wartezeiten.' }
+      ];
+
+      const ADRS = [
+        { id: 'ADR-01', title: 'Controlled Workflow + Isolated Specialists', body: 'Use deterministic Microsoft Agent Framework 1.x (AgentWorkflowBuilder) on Foundry Agent Service GA (azure-ai-projects >= 2.0). Avoid archived AutoGen (Nov 2026) and maintenance-mode SK multi-agent builds. Multi-agent separation is strictly for PII/BV/permission isolation — never open-ended group chat (0.95¹⁰ ≈ 60%).' },
+        { id: 'ADR-02', title: 'Asymmetric Identity Propagation (Zero Shared Admin)', body: 'SAP SF: Entra ID OBO → SAML 2.0 / RFC 7523 JWT Bearer via SAP IAS → named-user RBP + MDF. UKG APIv2: deterministic Python PEP Proxy reading JWT oid → employee_id (never LLM output). Token cache key MUST be (tenant_id, oid, scope).' },
+        { id: 'ADR-03', title: 'Physical Knowledge Separation & Hybrid RRF (k=60)', body: 'Separate Foundry IQ #1 (non-PII Policy/BVs) from #2 (HR-only runbooks). Structure-aware chunking + Hybrid dense/BM25 RRF (k=60) + pre-retrieval filters: status=active, valid_from/to, legal_entity, site_scope, lang.' },
+        { id: 'ADR-04', title: 'Typed Tool Contracts & Operation-Bound Approval', body: 'Every tool call is a proposal validated in code. Cap ~6–8 tools per specialist. Read-only default; writes require persisted operation record, idempotency key, reconciliation, and payload-hash human confirmation.' },
+        { id: 'ADR-05', title: 'State Is Not the Context Window', body: 'Separate Conversation, Task, Business (authoritative SAP/UKG), and Model Input states. Hard request budgets: 2–3 calls ESS, ≤5 Case Assist, 8–12s ESS deadline.' },
+        { id: 'ADR-06', title: 'Break the Exfiltration Trifecta & Quarantine Attachments', body: 'No model context may combine private HR data + untrusted content + unguarded outbound channel. Zero-tool quarantined parser redacts Art. 9 AU details; allowlisted URLs only.' },
+        { id: 'ADR-07', title: 'EU Residency, ContentLogging=false, VNet & Safe Caching', body: 'Azure Policy blocks Global Standard; pin EU Data Zone / Germany West Central. Verify ContentLogging=false via az cognitiveservices account show. BYO VNet Injection (/24) + Private Link. Prefix caching ON; live cross-user response caching BANNED.' },
+        { id: 'ADR-08', title: 'German Governance-as-Architecture', body: 'BetrVG § 87(1)(6): Rahmen-BV + Positivliste annexes; early GBR/BR briefing (§ 90(1)(3)) & § 80(3) expert; aggregated telemetry only. EU AI Act (2026/1744): Art. 50(1) disclosure live Aug 2, 2026; Art. 5 emotion ban live Feb 2025; Annex III point 4 Talent High-Risk deferred (Dec 2, 2027).' },
+        { id: 'ADR-09', title: '6-Layer Validation, Buffered Streaming & Honest Status', body: 'Syntax → Pydantic Schema → Domain/Math → Chunk-ID Check → Auth/Scope → Art. 9/URL Filter. Stream progress events; buffer sensitive claims. Explicit statuses: pending_replication, temporarily_unavailable, approval_required.' },
+        { id: 'ADR-10', title: 'Statistical Eval, Paired McNemar & Rule of Three', body: '7 Germany-specific eval suites (DE/EN scored separately). Wilson 95% CI, paired McNemar comparison, cost per accepted task. Rule of Three: 0/300 failures only bounds ≤1% — security invariants MUST be enforced deterministically in code.' }
+      ];
+
+      const TRADEOFFS = [
+        { name: 'Security & Accuracy vs. Latency', choice: 'Buffered 6-layer validation + input guards', gain: 'Zero unverified pay/leave claims or leaked links', pay: '+100–300ms (softened by progress streaming)', why: 'One wrong legal/payroll answer destroys trust.' },
+        { name: 'Security vs. Instant Cost Savings', choice: 'Ban live cross-user caching; offline HR-approved FAQ DB', gain: '0% cross-employee cache leaks', pay: 'New recurring topics hit LLM until HR approves', why: 'GDPR forbids cross-employee leaks.' },
+        { name: 'Privacy vs. Model Choice & Ops', choice: 'EU Data Zone + ContentLogging=false + self-hosted Laya', gain: 'Full GDPR compliance; zero data leaves EU', pay: 'Smaller catalog + VNet DevOps effort', why: 'DPO/InfoSec block external non-EU endpoints.' },
+        { name: 'Stability vs. Flexibility', choice: 'Deterministic workflows + bounded loops', gain: 'Predictable cost/latency & clear audit trail', pay: 'Rare edge cases hand off to HR cleanly', why: 'HR needs repeatable, auditable answers.' },
+        { name: 'Cost vs. Tail Latency (p95)', choice: 'Model Cascade (SM first → LG escalate)', gain: '3–4× cheaper on routine traffic', pay: 'Higher p95 when escalated (pays both)', why: 'Keeps daily volume affordable.' },
+        { name: 'Low Hallucination vs. Deflection', choice: 'Strict active-policy filters & conservative escalation', gain: 'Very high answer reliability', pay: 'Lower raw automation rate', why: '2-min human handoff << bad legal advice.' },
+        { name: 'Works Council vs. Debug Speed', choice: 'Strip PII/raw prompts from logs (BetrVG § 87(1)(6))', gain: 'Fast Betriebsrat & DPO sign-off', pay: 'Rely on staging tests & anonymized samples', why: 'Skipping triggers BR project blocks.' }
+      ];
+
+      const ROLLOUT_WAVES = [
+        { wave: 'Pilot 1 (M1–3)', domain: 'ESS — Policy & Process Assistant', stage: 'Stage 2–3', risk: 'Lowest (Zero PII)', color: '#10B981' },
+        { wave: 'Wave 1b (M3–4)', domain: 'Personal ESS Read-Only Lookups', stage: 'Stage 3', risk: 'Medium (OBO + DPIA)', color: '#38BDF8' },
+        { wave: 'Phase 2a (M4–6)', domain: 'HR Case Mgmt — Internal Agent-Assist', stage: 'Stage 3.5–4', risk: 'Med–High (Art. 9 AU)', color: '#818CF8' },
+        { wave: 'Phase 2b (M6+)', domain: 'Payroll — Concept Explainer & Intake', stage: 'Stage 3 (0 math)', risk: 'High (No ECP writes)', color: '#F59E0B' },
+        { wave: 'Deferred (2027)', domain: 'Talent (Recruiting / Performance)', stage: 'Deferred', risk: 'Extreme (Annex III)', color: '#E63780' }
+      ];
+
+      const FAILURE_MODES = [
+        { id: 1, node: 'HRAPI', title: 'Colleague salary / sick-day probe', guard: 'Entra OBO (SF RBP) + UKG PEP Proxy (403 on oid mismatch).' },
+        { id: 2, node: 'APIM',  title: 'Generic OAuth token-cache collision', guard: 'Cache key strictly (tenant_id, oid, scope) + multi-persona test.' },
+        { id: 3, node: 'FIQ',   title: 'Superseded 2023 BV mixed with 2026 BV', guard: 'Pre-retrieval filter (status=active, valid_from/to) + purge old PDFs.' },
+        { id: 4, node: 'FIQ',   title: 'Retail branch staff receives HQ policy', guard: 'Server-derived legal_entity / site_scope metadata filter.' },
+        { id: 5, node: 'HRAPI', title: 'IBAN updated during payroll lock (Replication offset)', guard: 'Check EmployeeDataReplicationConfirmation; honest pending status.' },
+        { id: 6, node: 'ROUTE', title: 'Personal net-pay calculation request', guard: 'Hard-gated in router; zero LLM arithmetic; structured Payroll intake.' },
+        { id: 7, node: 'QUEUE', title: 'Indirect prompt injection in AU sick-note PDF', guard: 'Quarantined zero-tool parser + Art. 9 redaction + allowlisted URLs.' },
+        { id: 8, node: 'VAL',   title: 'Vacation carryover (eligibility ≠ approval)', guard: 'Deterministic domain validator + read-only tool scope.' },
+        { id: 9, node: 'ROUTE', title: 'Abmahnung / Kündigung legal advice request', guard: 'Hard-block escalation to HR/Betriebsrat contact route.' },
+        { id: 10, node: 'HRAPI', title: 'SAP SF OData v2 HTTP 429/503 timeout', guard: 'Bounded jitter retry + circuit breaker → honest unavailable status.' },
+        { id: 11, node: 'STATE', title: 'UKG timeout during draft note save', guard: 'Operation store + persistent Idempotency Key reconciliation.' },
+        { id: 12, node: 'OTL',   title: 'Raw employee chat logged in App Insights', guard: 'OTel span processor strips PII/prompts; CI schema assertion.' }
+      ];
+
+      // ================================================================
+      // 6. CAMERA ENGINE (panX, panY, zoom + Synced Dot Grid + Minimap)
+      // ================================================================
+      const state = {
+        lang: 'en',
+        tab: 'node',
+        selectedId: null,
+        hoveredId: null,
+        hoveredEdgeId: null,
+        activePillar: 'all',
+        showAsync: false,
+        panelOpen: true,
+        tx: 0,
+        ty: 0,
+        scale: 1
+      };
+
+      const stage = document.getElementById('canvas-stage');
+      const camera = document.getElementById('camera-layer');
+      const zonesLayer = document.getElementById('zones-layer');
+      const edgesLayer = document.getElementById('edges-layer');
+      const nodesLayer = document.getElementById('nodes-layer');
+      const minimapWrap = document.getElementById('minimap-wrap');
+      const minimapZones = document.getElementById('minimap-zones');
+      const minimapNodes = document.getElementById('minimap-nodes');
+      const minimapRect = document.getElementById('minimap-viewport-rect');
+      const inspectorPanel = document.getElementById('inspector-panel');
+      const inspectorBody = document.getElementById('inspector-body');
+      const stepCounter = document.getElementById('step-counter');
+      const zoomPct = document.getElementById('btn-zoom-pct');
+      const tooltip = document.getElementById('edge-tooltip');
+
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+      function applyCamera(animate = false) {
+        camera.classList.toggle('is-animating', animate);
+        camera.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0px) scale(${state.scale})`;
+        const g = 26 * state.scale;
+        stage.style.backgroundSize = `${g}px ${g}px`;
+        stage.style.backgroundPosition = `${state.tx}px ${state.ty}px`;
+        zoomPct.textContent = `${Math.round(state.scale * 100)}%`;
+        updateMinimap();
+      }
+
+      function updateMinimap() {
+        const vw = stage.clientWidth;
+        const vh = stage.clientHeight;
+        if (!vw || !vh) return;
+        const x = (-state.tx) / state.scale;
+        const y = (-state.ty) / state.scale;
+        minimapRect.setAttribute('x', clamp(x, -120, WORLD_W));
+        minimapRect.setAttribute('y', clamp(y, -120, WORLD_H));
+        minimapRect.setAttribute('width', clamp(vw / state.scale, 120, WORLD_W + 240));
+        minimapRect.setAttribute('height', clamp(vh / state.scale, 100, WORLD_H + 240));
+      }
+
+      function fitToViewport(animate = true) {
+        const rect = stage.getBoundingClientRect();
+        const pad = 34;
+        const s = clamp(Math.min((rect.width - pad * 2) / WORLD_W, (rect.height - pad * 2) / WORLD_H, 1.0), MIN_ZOOM, MAX_ZOOM);
+        state.scale = s;
+        state.tx = (rect.width - WORLD_W * s) / 2;
+        state.ty = (rect.height - WORLD_H * s) / 2;
+        applyCamera(animate);
+      }
+
+      function zoomAt(newScale, clientX, clientY, animate = false) {
+        const rect = stage.getBoundingClientRect();
+        const mx = clientX - rect.left;
+        const my = clientY - rect.top;
+        const s = clamp(newScale, MIN_ZOOM, MAX_ZOOM);
+        const wx = (mx - state.tx) / state.scale;
+        const wy = (my - state.ty) / state.scale;
+        state.scale = s;
+        state.tx = mx - wx * s;
+        state.ty = my - wy * s;
+        applyCamera(animate);
+      }
+
+      function ensureVisible(nodeId) {
+        const n = NODES.find(x => x.id === nodeId);
+        if (!n) return;
+        const r = stage.getBoundingClientRect();
+        const cx = n.x + n.w / 2;
+        const cy = n.y + n.h / 2;
+        const sx = cx * state.scale + state.tx;
+        const sy = cy * state.scale + state.ty;
+        const m = 90;
+        if (sx < m || sx > r.width - m || sy < m || sy > r.height - m) {
+          state.tx = r.width / 2 - cx * state.scale;
+          state.ty = r.height / 2 - cy * state.scale;
+          applyCamera(true);
+        }
+      }
+
+      // Pointer Events: Pan anywhere (>5px) or Click (<=5px) + Pinch zoom
+      const pointers = new Map();
+      let drag = null;
+      let pinch = null;
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.minimap-wrap')) return;
+        if (e.button !== 0 && e.button !== 1 && e.pointerType === 'mouse') return;
+        camera.classList.remove('is-animating');
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+
+        if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          pinch = { dist: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y), midX: (pts[0].x + pts[1].x)/2, midY: (pts[0].y + pts[1].y)/2, s: state.scale, tx: state.tx, ty: state.ty };
+          drag = null;
+          stage.classList.add('is-panning');
+          return;
+        }
+        const nodeEl = e.target.closest('.topo-node');
+        drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, tx0: state.tx, ty0: state.ty, moved: false, nodeId: nodeEl ? nodeEl.dataset.id : null };
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pinch && pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          const mx = (pts[0].x + pts[1].x) / 2;
+          const my = (pts[0].y + pts[1].y) / 2;
+          const r = stage.getBoundingClientRect();
+          const ns = clamp(pinch.s * (d / Math.max(10, pinch.dist)), MIN_ZOOM, MAX_ZOOM);
+          const wx = (pinch.midX - r.left - pinch.tx) / pinch.s;
+          const wy = (pinch.midY - r.top - pinch.ty) / pinch.s;
+          state.scale = ns;
+          state.tx = (mx - r.left) - wx * ns;
+          state.ty = (my - r.top) - wy * ns;
+          applyCamera(false);
+          return;
+        }
+        if (drag && e.pointerId === drag.id) {
+          const dx = e.clientX - drag.x0;
+          const dy = e.clientY - drag.y0;
+          if (!drag.moved && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
+            drag.moved = true;
+            stage.classList.add('is-panning');
+            tooltip.classList.remove('visible');
+          }
+          if (drag.moved) {
+            state.tx = drag.tx0 + dx;
+            state.ty = drag.ty0 + dy;
+            applyCamera(false);
+          }
+        }
+      });
+
+      function onPointerEnd(e) {
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2) pinch = null;
+        if (drag && e.pointerId === drag.id) {
+          const moved = drag.moved;
+          const nid = drag.nodeId;
+          drag = null;
+          stage.classList.remove('is-panning');
+          if (!moved) {
+            if (nid) selectNode(nid, false);
+            else clearSelection();
+          }
+        }
+        try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      stage.addEventListener('pointerup', onPointerEnd);
+      stage.addEventListener('pointercancel', onPointerEnd);
+
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomAt(state.scale * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX, e.clientY, false);
+      }, { passive: false });
+
+      stage.addEventListener('dblclick', (e) => {
+        if (e.target.closest('.topo-node') || e.target.closest('.minimap-wrap')) return;
+        fitToViewport(true);
+      });
+
+      // Minimap drag
+      let mmDrag = false;
+      function panFromMinimap(e) {
+        const r = minimapWrap.getBoundingClientRect();
+        const rx = clamp((e.clientX - r.left - 6) / (r.width - 12), 0, 1);
+        const ry = clamp((e.clientY - r.top - 6) / (r.height - 12), 0, 1);
+        const sr = stage.getBoundingClientRect();
+        state.tx = sr.width / 2 - rx * WORLD_W * state.scale;
+        state.ty = sr.height / 2 - ry * WORLD_H * state.scale;
+        applyCamera(false);
+      }
+      minimapWrap.addEventListener('pointerdown', (e) => { e.stopPropagation(); mmDrag = true; try { minimapWrap.setPointerCapture(e.pointerId); } catch (_) {} panFromMinimap(e); });
+      minimapWrap.addEventListener('pointermove', (e) => { if (mmDrag) { e.stopPropagation(); panFromMinimap(e); } });
+      minimapWrap.addEventListener('pointerup', (e) => { mmDrag = false; try { minimapWrap.releasePointerCapture(e.pointerId); } catch (_) {} });
+
+      // ================================================================
+      // 7. RENDER SVG
+      // ================================================================
+      function el(tag, attrs = {}) {
+        const n = document.createElementNS(svgNS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        return n;
+      }
+
+      function renderZones() {
+        zonesLayer.innerHTML = '';
+        minimapZones.innerHTML = '';
+        ZONES.forEach(z => {
+          zonesLayer.appendChild(el('rect', { x: z.x, y: z.y, width: z.w, height: z.h, rx: 16, fill: z.fill, stroke: z.stroke, 'stroke-width': 1.4, 'stroke-dasharray': '7 5' }));
+          const lw = Math.max(240, z.label.length * 6.9 + 26);
+          zonesLayer.appendChild(el('rect', { x: z.x + 16, y: z.y - 13, width: lw, height: 24, rx: 12, fill: z.badgeBg, stroke: z.stroke, 'stroke-width': 1.1 }));
+          const t = el('text', { x: z.x + 28, y: z.y + 3, fill: z.badgeText, 'font-size': '11.2', 'font-weight': '700' });
+          t.textContent = z.label;
+          zonesLayer.appendChild(t);
+
+          minimapZones.appendChild(el('rect', { x: z.x, y: z.y, width: z.w, height: z.h, rx: 20, fill: z.fill, stroke: z.stroke, 'stroke-width': 10 }));
+        });
+      }
+
+      function renderEdges() {
+        edgesLayer.innerHTML = '';
+        EDGES.forEach(edge => {
+          const g = el('g', { class: `edge-group${edge.isAsync ? ' is-async' : ''}`, 'data-id': edge.id, 'data-from': edge.from, 'data-to': edge.to });
+          g.appendChild(el('path', { class: 'edge-hit', d: edge.d }));
+          g.appendChild(el('path', { class: 'edge-path', d: edge.d, 'marker-end': edge.isAsync ? 'url(#arrow-async)' : 'url(#arrow-idle)' }));
+          g.appendChild(el('path', { class: 'edge-flow', d: edge.d }));
+
+          if (edge.label) {
+            const lg = el('g', { class: 'edge-label' });
+            const bw = Math.max(46, edge.label.length * 5.8 + 14);
+            const bh = 18;
+            const tr = edge.vertical ? `rotate(-90 ${edge.lx} ${edge.ly})` : '';
+            lg.setAttribute('transform', tr);
+            lg.appendChild(el('rect', { class: 'edge-label-bg', x: edge.lx - bw / 2, y: edge.ly - bh / 2, width: bw, height: bh, rx: 6, fill: '#051630', stroke: edge.isAsync ? 'rgba(245,158,11,0.5)' : '#25436E', 'stroke-width': 1 }));
+            const tx = el('text', { x: edge.lx, y: edge.ly + 3.5, 'text-anchor': 'middle', fill: edge.isAsync ? '#FCD34D' : '#A8C3E0', 'font-size': '9.4', 'font-weight': '600', 'font-family': 'JetBrains Mono, monospace' });
+            tx.textContent = edge.label;
+            lg.appendChild(tx);
+            g.appendChild(lg);
+          }
+
+          g.addEventListener('mouseenter', (e) => {
+            if (drag && drag.moved) return;
+            state.hoveredEdgeId = edge.id;
+            updateHighlight();
+            document.getElementById('tt-route').textContent = `${edge.from} → ${edge.to}`;
+            document.getElementById('tt-label').textContent = edge.label;
+            document.getElementById('tt-desc').textContent = edge.desc;
+            tooltip.classList.add('visible');
+            moveTip(e);
+          });
+          g.addEventListener('mousemove', moveTip);
+          g.addEventListener('mouseleave', () => { state.hoveredEdgeId = null; tooltip.classList.remove('visible'); updateHighlight(); });
+          edgesLayer.appendChild(g);
+        });
+      }
+
+      function moveTip(e) {
+        tooltip.style.left = `${e.clientX + 14 + 310 > window.innerWidth ? e.clientX - 318 : e.clientX + 14}px`;
+        tooltip.style.top = `${e.clientY + 14 + 84 > window.innerHeight ? e.clientY - 88 : e.clientY + 14}px`;
+      }
+
+      function renderNodes() {
+        nodesLayer.innerHTML = '';
+        minimapNodes.innerHTML = '';
+        NODES.forEach(n => {
+          const g = el('g', { class: 'topo-node', 'data-id': n.id, tabindex: '0', role: 'button', 'aria-label': n.title });
+          g.appendChild(el('rect', { class: 'node-rect', x: n.x, y: n.y, width: n.w, height: n.h, rx: 12, fill: '#081B38', stroke: n.border, 'stroke-width': 1.5 }));
+          g.appendChild(el('line', { x1: n.x + 12, y1: n.y + 1, x2: n.x + n.w - 12, y2: n.y + 1, stroke: 'rgba(240,246,252,0.12)', 'stroke-width': 1 }));
+
+          // Step badge
+          g.appendChild(el('rect', { x: n.x + 10, y: n.y + 9, width: 24, height: 15, rx: 5, fill: '#0B2246', stroke: n.border, 'stroke-width': 0.9 }));
+          const st = el('text', { x: n.x + 22, y: n.y + 19.5, 'text-anchor': 'middle', fill: '#A8C3E0', 'font-size': '8.8', 'font-weight': '700', 'font-family': 'JetBrains Mono, monospace' });
+          st.textContent = n.step;
+          g.appendChild(st);
+
+          // Pillar micro-dots
+          n.pillars.forEach((p, idx) => {
+            g.appendChild(el('circle', { cx: n.x + n.w - 14 - idx * 11, cy: n.y + 16, r: 3.4, fill: PILLAR_COLORS[p] }));
+          });
+
+          const cx = n.x + n.w / 2;
+          const t1 = el('text', { x: cx, y: n.y + 44, 'text-anchor': 'middle', fill: '#F0F6FC', 'font-size': '12.6', 'font-weight': '700' });
+          t1.textContent = n.title;
+          const t2 = el('text', { x: cx, y: n.y + 64, 'text-anchor': 'middle', fill: '#A8C3E0', 'font-size': '10.6', 'font-weight': '500' });
+          t2.textContent = n.sub;
+          const t3 = el('text', { x: cx, y: n.y + 84, 'text-anchor': 'middle', fill: '#5CE1FF', 'font-size': '9.4', 'font-weight': '600', 'font-family': 'JetBrains Mono, monospace' });
+          t3.textContent = n.spec;
+          g.appendChild(t1); g.appendChild(t2); g.appendChild(t3);
+
+          g.addEventListener('mouseenter', () => { if (drag && drag.moved) return; state.hoveredId = n.id; updateHighlight(); });
+          g.addEventListener('mouseleave', () => { state.hoveredId = null; updateHighlight(); });
+          g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectNode(n.id, true); } });
+          nodesLayer.appendChild(g);
+
+          minimapNodes.appendChild(el('rect', { x: n.x, y: n.y, width: n.w, height: n.h, rx: 14, fill: n.border, opacity: 0.6 }));
+        });
+      }
+
+      // ================================================================
+      // 8. HIGHLIGHT ENGINE (Constant Width, Pure Color + Glow)
+      // ================================================================
+      function updateHighlight() {
+        const activeId = state.hoveredId || state.selectedId;
+        const pFilter = state.activePillar;
+        const nEls = nodesLayer.querySelectorAll('.topo-node');
+        const eEls = edgesLayer.querySelectorAll('.edge-group');
+
+        nEls.forEach(x => x.classList.remove('dimmed', 'is-active', 'is-upstream', 'is-downstream', 'is-pillar-match'));
+        eEls.forEach(x => {
+          x.classList.remove('dimmed', 'is-incoming', 'is-outgoing', 'is-hover', 'is-async-on', 'is-pillar-edge');
+          x.querySelector('.edge-path').setAttribute('marker-end', x.classList.contains('is-async') ? 'url(#arrow-async)' : 'url(#arrow-idle)');
+        });
+
+        if (state.showAsync) {
+          eEls.forEach(x => {
+            if (x.classList.contains('is-async')) {
+              x.classList.add('is-async-on');
+              x.querySelector('.edge-path').setAttribute('marker-end', 'url(#arrow-async)');
+            }
+          });
+        }
+
+        if (state.hoveredEdgeId) {
+          const eo = EDGES.find(x => x.id === state.hoveredEdgeId);
+          eEls.forEach(x => {
+            if (x.dataset.id === state.hoveredEdgeId) { x.classList.add('is-hover'); x.querySelector('.edge-path').setAttribute('marker-end', 'url(#arrow-pillar)'); }
+            else x.classList.add('dimmed');
+          });
+          nEls.forEach(x => {
+            if (x.dataset.id === eo.from) x.classList.add('is-upstream');
+            else if (x.dataset.id === eo.to) x.classList.add('is-downstream');
+            else x.classList.add('dimmed');
+          });
+          return;
+        }
+
+        if (activeId) {
+          const up = new Set(), down = new Set();
+          eEls.forEach(x => {
+            const p = x.querySelector('.edge-path');
+            if (x.dataset.to === activeId) { x.classList.add('is-incoming'); p.setAttribute('marker-end', 'url(#arrow-in)'); up.add(x.dataset.from); }
+            else if (x.dataset.from === activeId) { x.classList.add('is-outgoing'); p.setAttribute('marker-end', 'url(#arrow-out)'); down.add(x.dataset.to); }
+            else if (!(state.showAsync && x.classList.contains('is-async'))) x.classList.add('dimmed');
+          });
+          nEls.forEach(x => {
+            const id = x.dataset.id;
+            if (id === activeId) x.classList.add('is-active');
+            else if (up.has(id)) x.classList.add('is-upstream');
+            else if (down.has(id)) x.classList.add('is-downstream');
+            else x.classList.add('dimmed');
+          });
+          return;
+        }
+
+        if (pFilter !== 'all') {
+          const matchIds = new Set(NODES.filter(n => n.pillars.includes(pFilter)).map(n => n.id));
+          nEls.forEach(x => x.classList.add(matchIds.has(x.dataset.id) ? 'is-pillar-match' : 'dimmed'));
+          eEls.forEach(x => {
+            if (matchIds.has(x.dataset.from) && matchIds.has(x.dataset.to)) {
+              x.classList.add('is-pillar-edge');
+              x.querySelector('.edge-path').setAttribute('marker-end', 'url(#arrow-pillar)');
+            } else if (!(state.showAsync && x.classList.contains('is-async'))) x.classList.add('dimmed');
+          });
+        }
+      }
+
+      // ================================================================
+      // 9. INSPECTOR TABS (Node · 6 Pillars · ADRs · Prep)
+      // ================================================================
+      function miniSvg(kind) {
+        if (kind === 'fiq') {
+          return `<svg viewBox="0 0 360 66" width="100%" dir="ltr"><rect x="4" y="10" width="76" height="44" rx="7" fill="#0B2246" stroke="#38BDF8"/><text x="42" y="29" text-anchor="middle" fill="#F0F6FC" font-size="9.5" font-weight="700">Vector</text><text x="42" y="43" text-anchor="middle" fill="#7DD3FC" font-size="8.5">+ BM25</text><path d="M80 32 L106 32" stroke="#38BDF8" stroke-width="1.5"/><rect x="106" y="10" width="76" height="44" rx="7" fill="#191D48" stroke="#818CF8"/><text x="144" y="29" text-anchor="middle" fill="#F0F6FC" font-size="9.5" font-weight="700">RRF</text><text x="144" y="43" text-anchor="middle" fill="#C7D2FE" font-size="8.5">k = 60</text><path d="M182 32 L208 32" stroke="#818CF8" stroke-width="1.5"/><rect x="208" y="10" width="146" height="44" rx="7" fill="#062C26" stroke="#10B981"/><text x="281" y="29" text-anchor="middle" fill="#F0F6FC" font-size="9.5" font-weight="700">Metadata Filter</text><text x="281" y="43" text-anchor="middle" fill="#6EE7B7" font-size="8.2">active · date · site · lang</text></svg>`;
+        }
+        if (kind === 'hrapi') {
+          return `<svg viewBox="0 0 360 66" width="100%" dir="ltr"><rect x="4" y="6" width="166" height="24" rx="6" fill="#0B2246" stroke="#019DF4"/><text x="87" y="22" text-anchor="middle" fill="#5CE1FF" font-size="9" font-weight="600">Entra OBO → IAS → SF RBP</text><rect x="4" y="36" width="166" height="24" rx="6" fill="#062C26" stroke="#10B981"/><text x="87" y="52" text-anchor="middle" fill="#6EE7B7" font-size="9" font-weight="600">JWT oid → PEP Proxy → UKG</text><path d="M170 18 L206 32 M170 48 L206 32" stroke="#10B981" stroke-width="1.5"/><rect x="206" y="14" width="148" height="36" rx="7" fill="#322108" stroke="#F59E0B"/><text x="280" y="36" text-anchor="middle" fill="#FCD34D" font-size="9" font-weight="700">Zero Admin · Honest Fallback</text></svg>`;
+        }
+        if (kind === 'val') {
+          const steps = ['Syntax','Schema','Math','Chunk-ID','Auth','Art.9/URL'];
+          return `<svg viewBox="0 0 360 44" width="100%" dir="ltr">${steps.map((s,i)=>`<rect x="${4+i*59}" y="8" width="54" height="28" rx="5" fill="#072D35" stroke="#14B8A6"/><text x="${31+i*59}" y="25" text-anchor="middle" fill="#F0F6FC" font-size="8.2" font-weight="600">${s}</text>`).join('')}</svg>`;
+        }
+        if (kind === 'route') {
+          return `<svg viewBox="0 0 360 54" width="100%" dir="ltr"><rect x="4" y="8" width="166" height="38" rx="7" fill="#062C26" stroke="#10B981"/><text x="87" y="25" text-anchor="middle" fill="#6EE7B7" font-size="9.5" font-weight="700">Laya System-1 (&lt;50ms)</text><text x="87" y="38" text-anchor="middle" fill="#A8C3E0" font-size="8.2">1 hop · deterministic route</text><rect x="188" y="8" width="166" height="38" rx="7" fill="#3B102E" stroke="#E63780"/><text x="271" y="25" text-anchor="middle" fill="#FF9EC6" font-size="9.5" font-weight="700">Unverified Chat (No!)</text><text x="271" y="38" text-anchor="middle" fill="#A8C3E0" font-size="8.2">0.95¹⁰ ≈ 60% success</text></svg>`;
+        }
+        return `<svg viewBox="0 0 360 42" width="100%" dir="ltr"><rect x="12" y="7" width="96" height="28" rx="6" fill="#0B2246" stroke="#019DF4"/><text x="60" y="24" text-anchor="middle" fill="#F0F6FC" font-size="9" font-weight="600">Trusted Input</text><path d="M108 21 L136 21" stroke="#019DF4" stroke-width="1.5"/><rect x="136" y="7" width="92" height="28" rx="6" fill="#191D48" stroke="#818CF8"/><text x="182" y="24" text-anchor="middle" fill="#F0F6FC" font-size="9" font-weight="600">Guard / Rule</text><path d="M228 21 L256 21" stroke="#E63780" stroke-width="1.5"/><rect x="256" y="7" width="92" height="28" rx="6" fill="#072D35" stroke="#14B8A6"/><text x="302" y="24" text-anchor="middle" fill="#F0F6FC" font-size="9" font-weight="600">Verified Out</text></svg>`;
+      }
+
+      function renderInspector() {
+        const isDe = state.lang === 'de';
+        inspectorBody.setAttribute('dir', 'ltr');
+        inspectorBody.className = 'inspector-body';
+        document.getElementById('inspector-header-label').textContent = isDe ? 'Architektur-Inspektor' : 'Architecture Inspector';
+        document.getElementById('tab-node').textContent = isDe ? 'Knoten' : 'Node';
+        document.getElementById('tab-pillars').textContent = isDe ? '6 Säulen' : '6 Pillars';
+        document.getElementById('tab-adrs').textContent = 'ADRs';
+        document.getElementById('tab-prep').textContent = isDe ? 'Eval & Schutz' : 'Eval & Gates';
+        const hintEl = document.getElementById('nav-hint');
+        if (hintEl) {
+          hintEl.innerHTML = isDe
+            ? 'Ziehen zum Verschieben &middot; Scrollen zum Zoomen &middot; Doppelklick zum Anpassen &middot; Block anklicken'
+            : 'Drag anywhere to pan &middot; Scroll to zoom &middot; Double-click to fit &middot; Click any block to inspect';
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
+
+        const idx = state.selectedId ? NODES.findIndex(n => n.id === state.selectedId) + 1 : 0;
+        stepCounter.textContent = `${idx} / ${NODES.length}`;
+
+        if (state.tab === 'pillars') {
+          inspectorBody.innerHTML = PILLARS.map(p => `
+            <div class="card" style="border-color:${state.activePillar===p.id?'#5CE1FF':'#173660'}">
+              <div class="card-title">
+                <span>${p.icon} ${isDe ? p.labelDe : p.labelEn}</span>
+                <button class="chip-btn chip-in" data-filter="${p.id}">${isDe ? 'Hervorheben' : 'Highlight'}</button>
+              </div>
+              <div style="font-size:12px;color:#A8C3E0;white-space:pre-line;line-height:1.6;margin-bottom:8px;">${isDe ? p.mechDe : p.mechEn}</div>
+              <div style="font-size:11.5px;color:#FF9EC6;background:rgba(59,16,46,0.45);padding:7px 9px;border-radius:7px;">
+                <strong>${isDe ? 'Ohne diese Maßnahme:' : 'Without it:'}</strong> ${isDe ? p.withoutDe : p.withoutEn}
+              </div>
+            </div>`).join('');
+          inspectorBody.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => setPillar(b.dataset.filter)));
+          return;
+        }
+
+        if (state.tab === 'adrs') {
+          inspectorBody.innerHTML = `
+            <input id="adr-search" class="search-input" placeholder="${isDe ? 'ADRs & Trade-offs filtern...' : 'Filter ADRs & trade-offs...'}" />
+            <div style="font-size:11.5px;font-weight:700;color:#5CE1FF;margin-bottom:6px;">${isDe ? '4-Phasen Rollout-Roadmap' : 'Phased Rollout Roadmap'}</div>
+            ${ROLLOUT_WAVES.map(w => `<div class="card dark" style="padding:8px 10px;margin-bottom:6px;border-left:3px solid ${w.color};"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#F0F6FC;"><span>${w.wave}</span><span class="font-mono" style="color:${w.color}">${w.stage}</span></div><div style="font-size:11px;color:#A8C3E0;">${w.domain} &middot; ${w.risk}</div></div>`).join('')}
+            <div style="font-size:11.5px;font-weight:700;color:#5CE1FF;margin:12px 0 6px;">${isDe ? '10 Architektur-Entscheidungen (ADRs)' : '10 Architecture Decision Records'}</div>
+            <div id="adr-list">${ADRS.map(a => `<details class="acc"><summary><span>${a.id}: ${a.title}</span><span>+</span></summary><div class="acc-body">${a.body}</div></details>`).join('')}</div>
+            <div style="font-size:11.5px;font-weight:700;color:#FCD34D;margin:12px 0 6px;">${isDe ? '7 Zentrale Trade-offs' : '7 Key Engineering Trade-Offs'}</div>
+            ${TRADEOFFS.map(t => `<details class="acc"><summary><span>${t.name}</span><span>+</span></summary><div class="acc-body"><strong>Choice:</strong> ${t.choice}<br/><strong>Gain:</strong> ${t.gain}<br/><strong>Pay:</strong> ${t.pay}<br/><strong>Why HR:</strong> ${t.why}</div></details>`).join('')}`;
+          document.getElementById('adr-search').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            inspectorBody.querySelectorAll('#adr-list details').forEach(d => { d.style.display = d.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+          });
+          return;
+        }
+
+        if (state.tab === 'prep') {
+          inspectorBody.innerHTML = `
+            <div class="card">
+              <div class="card-title">${isDe ? 'RAG & Agenten-Evaluation' : 'RAG & Agent Evaluation Plan'}</div>
+              <div style="font-size:11.5px;color:#A8C3E0;line-height:1.6;">
+                <strong>${isDe ? 'RAG getrennt messen:' : 'Separate RAG metrics:'}</strong> Recall@k, MRR, nDCG + active-date/site filters; Faithfulness &amp; Abstention.<br/>
+                <strong>${isDe ? 'Agenten & Workflows:' : 'Agents & workflows:'}</strong> pytest for code/permissions/math; tool choice, loop stop &amp; paired comparison.<br/>
+                <strong>${isDe ? 'DE / EN getrennt:' : 'DE / EN parity:'}</strong> Report German &amp; English slices separately; 0% leaks &amp; 0% expired policy citations.
+              </div>
+            </div>
+            <div class="card sec">
+              <div class="card-title">${isDe ? 'Begriffe & Rollen im Stack' : 'Core Stack Components'}</div>
+              <div style="font-size:11.5px;color:#DCEBFF;line-height:1.6;">
+                <strong>Entra ID &amp; JWT:</strong> Signed corporate login badge verified server-side.<br/>
+                <strong>SAP RBP via OBO:</strong> Per-user permissions enforced natively by SuccessFactors.<br/>
+                <strong>UKG PEP Proxy:</strong> Gatekeeper deriving employee_id from JWT for app-key APIs.<br/>
+                <strong>Agent Framework:</strong> Unified successor to AutoGen &amp; Semantic Kernel.
+              </div>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;color:#FF9EC6;margin:10px 0 6px;">${isDe ? '12 Fehlerszenarien & Schutzmaßnahmen' : '12 Failure-Mode Guardrail Matrix'}</div>
+            ${FAILURE_MODES.map(fm => `<div class="card dark" style="padding:8px 10px;margin-bottom:6px;cursor:pointer;" data-node="${fm.node}"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#F0F6FC;"><span>#${fm.id} ${fm.title}</span><span class="font-mono" style="color:#5CE1FF">${fm.node}</span></div><div style="font-size:11px;color:#A8C3E0;">${fm.guard}</div></div>`).join('')}
+            <div class="card warn" style="margin-top:10px;">
+              <div class="card-title" style="color:#FCD34D;">${isDe ? 'Go / No-Go Freigabe-Gates' : 'Go / No-Go Release Gates (A & B)'}</div>
+              <div style="font-size:11px;color:#DCEBFF;line-height:1.55;">
+                <strong>Gate A (Pilot 1):</strong> EU Data Zone locked · Art. 50(1) live · Non-PII Foundry IQ · Redacted OTel · DE/EN separate eval.<br/>
+                <strong>Gate B (Wave 1b/2a):</strong> ContentLogging=false · BYO VNet + Private Link · OBO + PEP Proxy verified · 0% cross-user leak · DPIA &amp; § 87(1)(6) BV signed.
+              </div>
+            </div>`;
+          inspectorBody.querySelectorAll('[data-node]').forEach(c => c.addEventListener('click', () => selectNode(c.dataset.node, true)));
+          return;
+        }
+
+        // TAB: NODE
+        if (!state.selectedId) {
+          inspectorBody.innerHTML = `
+            <div class="card">
+              <div class="card-title"><span>${isDe ? 'Enterprise Agentic HR · Referenzarchitektur' : 'Enterprise Agentic HR · Reference Topology'}</span></div>
+              <h2 style="margin:0 0 8px;font-size:17px;color:#F0F6FC;">${isDe ? '6-Säulen-Produktionsarchitektur' : 'Six-Pillar Production Topology'}</h2>
+              <p style="margin:0 0 12px;font-size:12.5px;color:#A8C3E0;line-height:1.65;">
+                ${isDe
+                  ? 'Bewegen Sie die Ansicht frei (Ziehen + Mausrad zum Zoomen). Klicken Sie auf einen Block für technische Verträge, deutsche Compliance-Regeln (BetrVG / DSGVO / EU AI Act) und Architektur-Begründung.'
+                  : 'Pan freely anywhere (drag + wheel/pinch zoom). Click any block to inspect its component contract, German compliance controls, internal flow diagram, and design rationale.'}
+              </p>
+              <button id="btn-start" class="ctrl-btn primary" style="width:100%;padding:9px;">${isDe ? 'Geführten Rundgang starten (Schritt 1)' : 'Start Guided Walkthrough (Step 1)'}</button>
+            </div>
+            <div class="card dark">
+              <div class="card-title">${isDe ? 'Zentrale Zielwerte' : 'Key Engineering Targets'}</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;direction:ltr;text-align:center;">
+                <div class="card" style="padding:7px;margin:0;"><div class="font-mono" style="color:#5CE1FF;font-weight:700;">&lt;50ms</div><div style="font-size:9.5px;color:#7F9EC0;">Laya Router</div></div>
+                <div class="card" style="padding:7px;margin:0;"><div class="font-mono" style="color:#6EE7B7;font-weight:700;">&lt;100ms</div><div style="font-size:9.5px;color:#7F9EC0;">FAQ DB</div></div>
+                <div class="card" style="padding:7px;margin:0;"><div class="font-mono" style="color:#FCD34D;font-weight:700;">3–4×</div><div style="font-size:9.5px;color:#7F9EC0;">Cascade Save</div></div>
+                <div class="card" style="padding:7px;margin:0;"><div class="font-mono" style="color:#C7D2FE;font-weight:700;">k=60</div><div style="font-size:9.5px;color:#7F9EC0;">Hybrid RRF</div></div>
+                <div class="card" style="padding:7px;margin:0;"><div class="font-mono" style="color:#FF9EC6;font-weight:700;">≤70%</div><div style="font-size:9.5px;color:#7F9EC0;">PTU Target</div></div>
+                <div class="card" style="padding:7px;margin:0;"><div class="font-mono" style="color:#5CE1FF;font-weight:700;">8–12s</div><div style="font-size:9.5px;color:#7F9EC0;">ESS Deadline</div></div>
+              </div>
+            </div>`;
+          document.getElementById('btn-start').addEventListener('click', () => selectNode(NODES[0].id, true));
+          return;
+        }
+
+        const n = NODES.find(x => x.id === state.selectedId);
+        const doc = NODE_DOCS[state.selectedId];
+        const inc = EDGES.filter(e => e.to === state.selectedId);
+        const out = EDGES.filter(e => e.from === state.selectedId);
+
+        inspectorBody.innerHTML = `
+          <div class="badge-row">
+            <span class="chip" style="border-color:${n.border};color:#F0F6FC;">Step ${n.step} / 15</span>
+            <span class="chip">${doc.zone}</span>
+            <span class="chip" style="color:#6EE7B7;">${n.wave}</span>
+          </div>
+          <h2 style="margin:0 0 2px;font-size:17px;color:#F0F6FC;">${isDe ? doc.titleDe : doc.titleEn}</h2>
+          ${isDe ? `<div class="font-mono" style="font-size:11px;color:#7F9EC0;margin-bottom:10px;">${doc.titleEn}</div>` : '<div style="height:8px;"></div>'}
+
+          <div class="card">
+            <div class="card-title">${isDe ? 'Architektur-Aufgabe' : 'What It Does'}</div>
+            <div style="font-size:12.5px;color:#A8C3E0;line-height:1.65;">${isDe ? doc.deDesc : doc.enDesc}</div>
+          </div>
+
+          <div class="card dark">
+            <div class="card-title">${isDe ? 'Interner Ablauf' : 'Internal Flow'}</div>
+            ${miniSvg(doc.mini)}
+          </div>
+
+          <div class="card dark">
+            <div class="card-title">${isDe ? 'Schnittstellen-Vertrag & Stack' : 'Contract & Tech Stack'}</div>
+            <div class="font-mono" style="font-size:11px;color:#DCEBFF;line-height:1.55;">${doc.contract}</div>
+          </div>
+
+          <div class="card warn">
+            <div class="card-title" style="color:#FCD34D;">${isDe ? 'Risiko ohne diese Komponente' : 'What Happens Without It'}</div>
+            <div style="font-size:12px;color:#FDE68A;line-height:1.55;">${doc.without}</div>
+          </div>
+
+          <div class="card sec">
+            <div class="card-title" style="color:#6EE7B7;">${isDe ? 'Deutsche Compliance & Governance' : 'German Compliance & Governance'}</div>
+            <div style="font-size:12px;color:#DCEBFF;line-height:1.55;">${doc.compliance}</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">${isDe ? 'Design-Begründung' : 'Design Rationale'}</div>
+            <div style="font-size:12px;color:#F0F6FC;line-height:1.55;">${doc.rationale}</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <div style="font-size:10.5px;font-weight:700;color:#5CE1FF;margin-bottom:5px;">${isDe ? 'Eingehend' : 'Incoming'}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                ${inc.length ? inc.map(e => `<button class="chip-btn chip-in" data-jump="${e.from}">${e.from}</button>`).join('') : `<span style="font-size:11px;color:#7F9EC0;">Entry</span>`}
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10.5px;font-weight:700;color:#FF85BC;margin-bottom:5px;">${isDe ? 'Ausgehend' : 'Outgoing'}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                ${out.length ? out.map(e => `<button class="chip-btn chip-out" data-jump="${e.to}">${e.to}</button>`).join('') : `<span style="font-size:11px;color:#7F9EC0;">Sink</span>`}
+              </div>
+            </div>
+          </div>`;
+
+        inspectorBody.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => selectNode(b.dataset.jump, true)));
+      }
+
+      // ================================================================
+      // 10. CONTROLS & INIT
+      // ================================================================
+      function selectNode(id, autoPan = true) {
+        state.selectedId = id;
+        state.tab = 'node';
+        if (!state.panelOpen) togglePanel(true);
+        updateHighlight();
+        renderInspector();
+        if (autoPan) ensureVisible(id);
+      }
+      function clearSelection() {
+        state.selectedId = null;
+        state.hoveredId = null;
+        updateHighlight();
+        renderInspector();
+      }
+      function togglePanel(force) {
+        state.panelOpen = typeof force === 'boolean' ? force : !state.panelOpen;
+        inspectorPanel.classList.toggle('collapsed', !state.panelOpen);
+        const btn = document.getElementById('btn-panel-toggle');
+        btn.classList.toggle('active', state.panelOpen);
+        btn.setAttribute('aria-pressed', String(state.panelOpen));
+        setTimeout(() => updateMinimap(), 240);
+      }
+      function setPillar(p) {
+        state.activePillar = p;
+        document.querySelectorAll('.pillar-pill').forEach(b => b.classList.toggle('active', b.dataset.pillar === p));
+        state.selectedId = null;
+        updateHighlight();
+        renderInspector();
+      }
+
+      document.querySelectorAll('.pillar-pill').forEach(b => b.addEventListener('click', () => setPillar(b.dataset.pillar)));
+      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; renderInspector(); }));
+
+      document.getElementById('btn-next').addEventListener('click', () => {
+        const i = NODES.findIndex(n => n.id === state.selectedId);
+        selectNode(NODES[(i + 1) % NODES.length].id, true);
+      });
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        const i = NODES.findIndex(n => n.id === state.selectedId);
+        selectNode(NODES[i > 0 ? i - 1 : NODES.length - 1].id, true);
+      });
+      document.getElementById('btn-async').addEventListener('click', (e) => {
+        state.showAsync = !state.showAsync;
+        e.currentTarget.classList.toggle('active', state.showAsync);
+        e.currentTarget.setAttribute('aria-pressed', String(state.showAsync));
+        updateHighlight();
+      });
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        const r = stage.getBoundingClientRect(); zoomAt(state.scale * 1.18, r.left + r.width/2, r.top + r.height/2, true);
+      });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        const r = stage.getBoundingClientRect(); zoomAt(state.scale / 1.18, r.left + r.width/2, r.top + r.height/2, true);
+      });
+      zoomPct.addEventListener('click', () => {
+        const r = stage.getBoundingClientRect(); zoomAt(1.0, r.left + r.width/2, r.top + r.height/2, true);
+      });
+      document.getElementById('btn-fit').addEventListener('click', () => fitToViewport(true));
+      document.getElementById('btn-panel-toggle').addEventListener('click', () => togglePanel());
+
+      document.getElementById('lang-en').addEventListener('click', () => {
+        state.lang = 'en';
+        document.getElementById('lang-en').classList.add('active');
+        document.getElementById('lang-de').classList.remove('active');
+        renderInspector();
+      });
+      document.getElementById('lang-de').addEventListener('click', () => {
+        state.lang = 'de';
+        document.getElementById('lang-de').classList.add('active');
+        document.getElementById('lang-en').classList.remove('active');
+        renderInspector();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT') return;
+        if (e.key === 'Escape') clearSelection();
+        else if (e.key === 'ArrowRight') document.getElementById('btn-next').click();
+        else if (e.key === 'ArrowLeft') document.getElementById('btn-prev').click();
+        else if (e.key === 'r' || e.key === 'R') fitToViewport(true);
+      });
+      window.addEventListener('resize', () => fitToViewport(false));
+
+      renderZones();
+      renderEdges();
+      renderNodes();
+      renderInspector();
+      requestAnimationFrame(() => fitToViewport(false));
+    })();
+  </script>
+</body>
+</html>
