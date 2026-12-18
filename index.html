@@ -916,7 +916,7 @@
           contract: 'In: User message (DE/EN) · Out: Trusted session token + UX streamed progress & validated claims.',
           without: 'Non-compliance with EU AI Act Art. 50(1) transparency duties and zero clear expectation setting for bilingual staff across 70+ nationalities.',
           compliance: 'EU AI Act (2026/1744) Art. 50(1) disclosure · Art. 5 emotion/sentiment recognition hard-banned (since Feb 2025).',
-          rationale: 'Clear AI disclosure from turn one sets honest expectations for a multilingual workforce while keeping emotion/sentiment inference strictly off.'
+          rationale: 'Clear AI disclosure from turn one sets honest expectations for a multilingual workforce while keeping emotion/sentiment inference strictly off.',
           fmIds: [9],
           mini: 'edge'
         },
@@ -929,7 +929,7 @@
           contract: 'In: HTTPS + Entra ID Token · Out: RequestEnvelope (oid, tenant_id, role_group, lang, budgets, correlation_id). Failure: Reject unauthenticated; never fall back to shared admin.',
           without: 'Generic token cache keys risk serving User A’s SAP token to User B (Failure Mode #2), and uncapped payloads explode token costs.',
           compliance: 'DSGVO / BDSG § 26 access control · Zero shared service principals for personal data.',
-          rationale: 'Identity must come from the verified server-side JWT, never from model text; binding token cache keys to (tenant_id, oid, scope) prevents cross-user collisions.'
+          rationale: 'Identity must come from the verified server-side JWT, never from model text; binding token cache keys to (tenant_id, oid, scope) prevents cross-user collisions.',
           fmIds: [1, 2],
           mini: 'edge'
         },
@@ -942,7 +942,7 @@
           contract: 'In: Verified RequestEnvelope + raw text · Out: Clean text + risk flags. Remember: backend RBAC/PEP is the real security wall.',
           without: 'Malicious text inside tickets/messages reaches downstream models unscreened, raising abuse and cost risk.',
           compliance: 'DSGVO Art. 9 (health/disability/Kirchensteuer pre-scan) · Defense-in-depth alongside backend enforcement.',
-          rationale: 'Fast ingress screening lowers cost and injection exposure as defense-in-depth, while backend RBAC and PEP proxies remain the hard security boundary.'
+          rationale: 'Fast ingress screening lowers cost and injection exposure as defense-in-depth, while backend RBAC and PEP proxies remain the hard security boundary.',
           fmIds: [7, 12],
           mini: 'edge'
         },
@@ -955,7 +955,7 @@
           contract: 'In: Clean input · Out: Enum route (FAQ | POLICY_RAG | ESS_READ | CASE_ASSIST | PAYROLL_EXPLAIN | CLARIFY | ESCALATE).',
           without: 'Generative routing adds seconds of latency and extra cost per message; multi-hop AutoGen group chat compounds errors (0.95¹⁰ ≈ 60%).',
           compliance: 'Self-hosted in EU VNet (unlike external SaaS Jev) so zero employee text leaves the enterprise EU landing zone.',
-          rationale: 'Sub-50ms typed routing avoids paying generative LLM latency just to classify intent, and keeping Laya self-hosted inside the VNet prevents EU data egress.'
+          rationale: 'Sub-50ms typed routing avoids paying generative LLM latency just to classify intent, and keeping Laya self-hosted inside the VNet prevents EU data egress.',
           fmIds: [6, 9],
           mini: 'route'
         },
@@ -968,7 +968,7 @@
           contract: 'In: Verified General FAQ intent (lang + site + version) · Out: Pre-approved answer + immutable UKG link.',
           without: 'Live cross-user semantic caching risks leaking one employee’s personal data or caching hallucinations under GDPR.',
           compliance: 'Eliminates live shared response caches (ADR-07) while delivering continuous cost reduction safely.',
-          rationale: 'Banning live cross-user response caches eliminates cache-leak risk under GDPR while continuously lowering LLM spend via human-curated FAQs.'
+          rationale: 'Banning live cross-user response caches eliminates cache-leak risk under GDPR while continuously lowering LLM spend via human-curated FAQs.',
           fmIds: [3, 4],
           mini: 'faq'
         },
@@ -981,7 +981,7 @@
           contract: 'In: RequestEnvelope + route · Out: Parallel grounded reads, model calls, async queue jobs, and PII-redacted OTel spans.',
           without: 'Unbounded loops burn budgets, sticky in-memory state blocks horizontal scaling, and sequential agent hops grow context quadratically (10 steps ≈ 20×).',
           compliance: 'Avoids archived AutoGen (Nov 2026) and maintenance-mode Semantic Kernel multi-agent builds. Separates Pilot 1 from Case Assist & Payroll.',
-          rationale: 'Start with predictable workflows and split agents only for permission/compliance isolation—never open-ended multi-agent chat where errors compound.'
+          rationale: 'Start with predictable workflows and split agents only for permission/compliance isolation—never open-ended multi-agent chat where errors compound.',
           fmIds: [5, 8, 10, 11],
           mini: 'orch'
         },
@@ -994,7 +994,7 @@
           contract: 'Parallel lanes: ORCH → STATE (Write / Idempotency) · STATE → ORCH (Load Session). Business truth stays in SAP/UKG.',
           without: 'In-memory session state blocks auto-scaling, and timeouts on UKG writes silently create duplicate HR tickets (Failure Mode #11).',
           compliance: 'Never duplicates authoritative SAP/UKG employee records into ungoverned free-text memory (DSGVO Art. 15/17 safe).',
-          rationale: 'Keeping session state outside containers enables horizontal scaling and crash recovery, while idempotency keys make retries safe.'
+          rationale: 'Keeping session state outside containers enables horizontal scaling and crash recovery, while idempotency keys make retries safe.',
           fmIds: [11],
           mini: 'state'
         },
@@ -1007,7 +1007,7 @@
           contract: 'In: Query + server-derived metadata filters · Out: Top-k chunks with immutable chunk_id, doc_version, valid_from, ukg_url.',
           without: 'Superseded 2023 policies mix with 2026 BVs (FM #3), Retail branch gets HQ policy (FM #4), or exact German terms are missed.',
           compliance: 'Physical instance separation (#1 non-PII vs #2 HR-only) because per-index RBAC does not hide search object metadata.',
-          rationale: 'Physical separation isolates public policies from sensitive HR runbooks, and pre-retrieval metadata filters prevent superseded PDFs from entering model context.'
+          rationale: 'Physical separation isolates public policies from sensitive HR runbooks, and pre-retrieval metadata filters prevent superseded PDFs from entering model context.',
           fmIds: [3, 4],
           mini: 'fiq'
         },
@@ -1020,7 +1020,7 @@
           contract: 'Bounded retries with jitter + Circuit breaker on HTTP 429/503 → honest "temporarily unavailable" status (never guess a number).',
           without: 'Shared admin keys expose colleague salaries, opaque SAP throttling crashes requests (FM #10), or missing replication context confuses payroll timing (FM #5).',
           compliance: 'Zero SAP Admin mode · Zero public ECP self-service wage-type API assumed · Read-only default.',
-          rationale: 'Never run on a shared admin credential; pair delegated RBP in SuccessFactors with a strict JWT-backed proxy for app-scoped UKG credentials.'
+          rationale: 'Never run on a shared admin credential; pair delegated RBP in SuccessFactors with a strict JWT-backed proxy for app-scoped UKG credentials.',
           fmIds: [1, 2, 5, 10],
           mini: 'hrapi'
         },
@@ -1033,7 +1033,7 @@
           contract: 'In: Budgeted prompt + complexity score · Out: Routed model call inside Private Link + BYO VNet (/24 subnet).',
           without: 'Using frontier models for simple lookups explodes cost (3–4× savings lost), and unverified regions violate DSGVO residency.',
           compliance: 'EU Data Zone / Germany West Central · ContentLogging=false verified before ANY PII enters Foundry.',
-          rationale: 'Enforcing EU Data Zone pinning, Private Link, and ContentLogging=false satisfies DPO/GDPR requirements before any personal HR context is processed.'
+          rationale: 'Enforcing EU Data Zone pinning, Private Link, and ContentLogging=false satisfies DPO/GDPR requirements before any personal HR context is processed.',
           fmIds: [12],
           mini: 'gw'
         },
@@ -1046,7 +1046,7 @@
           contract: 'Fast decoding, low output token cap · Escalates to LG only on low confidence or complex multi-source reasoning.',
           without: 'Overpaying for frontier reasoning tokens on simple extraction increases both latency and unit cost.',
           compliance: 'EU-pinned deployment with zero raw-prompt logging.',
-          rationale: 'Provider prefix caching safely reuses static prompt computation across requests without ever sharing user responses.'
+          rationale: 'Provider prefix caching safely reuses static prompt computation across requests without ever sharing user responses.',
           fmIds: [],
           mini: 'gw'
         },
@@ -1059,7 +1059,7 @@
           contract: 'Max output tokens strictly bounded because decoding is the slowest phase (Ch. 22.4).',
           without: 'Burst traffic triggers cascading HTTP 429 queue delays and severe p95 tail-latency spikes.',
           compliance: 'Spillover target MUST also be EU-locked (never Global Standard).',
-          rationale: 'Reserving PTUs with EU-locked spillover prevents cascading 429 delays during peak HR cycles while bounding output length.'
+          rationale: 'Reserving PTUs with EU-locked spillover prevents cascading 429 delays during peak HR cycles while bounding output length.',
           fmIds: [],
           mini: 'gw'
         },
@@ -1072,7 +1072,7 @@
           contract: 'Out: ACCEPTED | BOUNDED_REPAIR (max 1 retry) | ABSTAIN | ESCALATE.',
           without: 'Hallucinated leave/pay math, uncited policy promises (eligibility ≠ approval, FM #8), or markdown-image data exfiltration (FM #7).',
           compliance: 'Prevents unauthorized legal/tax advice and strips non-allowlisted outbound links.',
-          rationale: 'Prompting alone cannot stop hallucinations; code validates math, cited chunk IDs, and allowed links while streaming live progress events.'
+          rationale: 'Prompting alone cannot stop hallucinations; code validates math, cited chunk IDs, and allowed links while streaming live progress events.',
           fmIds: [3, 6, 7, 8, 9],
           mini: 'val'
         },
@@ -1085,7 +1085,7 @@
           contract: 'In: Untrusted ticket attachment · Out: Sanitized summary + Art. 9 redaction tags. Zero outbound HTTP or tool privileges.',
           without: 'Blocks live chat latency, or hidden prompt injections inside AU PDFs trigger unauthorized data exfiltration (FM #7).',
           compliance: 'Breaks Simon Willison’s Exfiltration Trifecta (ADR-06) + DSGVO Art. 9 protection.',
-          rationale: 'Running untrusted uploads in a zero-tool quarantined worker breaks the Prompt-Injection Exfiltration Trifecta by design.'
+          rationale: 'Running untrusted uploads in a zero-tool quarantined worker breaks the Prompt-Injection Exfiltration Trifecta by design.',
           fmIds: [7],
           mini: 'queue'
         },
@@ -1098,7 +1098,7 @@
           contract: 'Span processor strips payloads/PII before emission. Offline loop: cluster anonymized topics → HR Specialist review → Curated FAQ DB.',
           without: 'Logging raw employee chats or HR-agent handling speeds directly violates BetrVG § 87(1)(6) and stalls Betriebsrat approval (FM #12).',
           compliance: 'BetrVG § 87(1)(6) safe · Zero individual employee or HR-agent productivity tracking · DSGVO minimization.',
-          rationale: 'Aggregated, PII-stripped telemetry enables quality monitoring and offline FAQ discovery without triggering employee-monitoring objections.'
+          rationale: 'Aggregated, PII-stripped telemetry enables quality monitoring and offline FAQ discovery without triggering employee-monitoring objections.',
           fmIds: [12],
           mini: 'otl'
         }
